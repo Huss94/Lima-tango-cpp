@@ -364,7 +364,12 @@ void LimaDetector::init_device()
 
         //- set percent of memory to allocate for the lima buffer
         INFO_STREAM << "Set amount percent of memory for the lima ring buffer following the ExpertBufferMaxMemoryPercent property (" << expertBufferMaxMemoryPercent << "%)." << endl;
-        m_ct->buffer()->setMaxMemory((short) expertBufferMaxMemoryPercent);
+        if (expertBufferMaxMemoryPercent < 1 || expertBufferMaxMemoryPercent >= 100)
+            throw LIMA_CTL_EXC(InvalidValue, "ExpertBufferMaxMemoryPercent must be between 1 and 99");
+        CtBuffer::Parameters buffer_params;
+        m_ct->buffer()->getAllocParameters(buffer_params);
+        buffer_params.reqMemSizePercent = expertBufferMaxMemoryPercent;
+        m_ct->buffer()->setAllocParameters(buffer_params);
 		
         //- reset image, allow to redefine type image according to  CurrentImageType of the HwDetInfoCtrlObj		
 		INFO_STREAM << "Reset image, allow to redefine type image according to  CurrentImageType." << endl;		
