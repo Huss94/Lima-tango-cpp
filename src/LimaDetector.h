@@ -250,7 +250,7 @@ public:
 	Tango::DevBoolean	expertAllowMixedRoiBinning;
 	//	ExpertBufferMaxMemoryPercent:	Define the Percent of Memory reserved to Lima buffer control.<br>
 	//  BufferMaxMemoryPercent = 70, allow a Memory of 1.4 Go. (Default)<br>
-	//  BufferMaxMemoryPercent = 100, allow a Memory of 2 Go. (Maximum)
+	//  BufferMaxMemoryPercent = 99, allow a Memory of ~2 Go. (Maximum)
 	Tango::DevUShort	expertBufferMaxMemoryPercent;
 	//	ExpertEnableHardwareSync:	Define if the device should read hardware values
 	Tango::DevBoolean	expertEnableHardwareSync;

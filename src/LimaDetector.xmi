@@ -68,7 +68,7 @@
       <status abstract="false" inherited="false" concrete="true" concreteHere="true"/>
       <DefaultPropValue>true</DefaultPropValue>
     </deviceProperties>
-    <deviceProperties name="ExpertBufferMaxMemoryPercent" description="Define the Percent of Memory reserved to Lima buffer control.&lt;br>&#xA;BufferMaxMemoryPercent = 70, allow a Memory of 1.4 Go. (Default)&lt;br>&#xA;BufferMaxMemoryPercent = 100, allow a Memory of 2 Go. (Maximum)">
+    <deviceProperties name="ExpertBufferMaxMemoryPercent" description="Define the Percent of Memory reserved to Lima buffer control.&lt;br>&#xA;BufferMaxMemoryPercent = 70, allow a Memory of 1.4 Go. (Default)&lt;br>&#xA;BufferMaxMemoryPercent = 99, allow a Memory of ~2 Go. (Maximum)">
       <type xsi:type="pogoDsl:UShortType"/>
       <status abstract="false" inherited="false" concrete="true" concreteHere="true"/>
       <DefaultPropValue>70</DefaultPropValue>
