@@ -73,17 +73,21 @@ namespace LimaDetector_ns
 //===================================================================
 LimaDetectorClass *LimaDetectorClass::_instance = NULL;
 
+//===================================================================
+//	Class constants
+//===================================================================
+constexpr long operationsListAttrib::X_DATA_SIZE;
 //--------------------------------------------------------
 /**
- * method : 		LimaDetectorClass::LimaDetectorClass(string &s)
+ * method : 		LimaDetectorClass::LimaDetectorClass(std::string &s)
  * description : 	constructor for the LimaDetectorClass
  *
  * @param s	The class name
  */
 //--------------------------------------------------------
-LimaDetectorClass::LimaDetectorClass(string &s):Tango::DeviceClass(s)
+LimaDetectorClass::LimaDetectorClass(std::string &s):Tango::DeviceClass(s)
 {
-	cout2 << "Entering LimaDetectorClass constructor" << endl;
+	TANGO_LOG_INFO << "Entering LimaDetectorClass constructor" << std::endl;
 	set_default_property();
 	write_class_property();
 
@@ -91,7 +95,7 @@ LimaDetectorClass::LimaDetectorClass(string &s):Tango::DeviceClass(s)
 	
 	/*----- PROTECTED REGION END -----*/	//	LimaDetectorClass::constructor
 
-	cout2 << "Leaving LimaDetectorClass constructor" << endl;
+	TANGO_LOG_INFO << "Leaving LimaDetectorClass constructor" << std::endl;
 }
 
 //--------------------------------------------------------
@@ -125,10 +129,10 @@ LimaDetectorClass *LimaDetectorClass::init(const char *name)
 	{
 		try
 		{
-			string s(name);
+			std::string s(name);
 			_instance = new LimaDetectorClass(s);
 		}
-		catch (bad_alloc &)
+		catch (std::bad_alloc &)
 		{
 			throw;
 		}
@@ -147,7 +151,7 @@ LimaDetectorClass *LimaDetectorClass::instance()
 {
 	if (_instance == NULL)
 	{
-		cerr << "Class is not initialised !!" << endl;
+		std::cerr << "Class is not initialized !!" << std::endl;
 		exit(-1);
 	}
 	return _instance;
@@ -171,7 +175,7 @@ LimaDetectorClass *LimaDetectorClass::instance()
 //--------------------------------------------------------
 CORBA::Any *PrepareClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "PrepareClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "PrepareClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->prepare());
 	return new CORBA::Any();
 }
@@ -189,7 +193,7 @@ CORBA::Any *PrepareClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const 
 //--------------------------------------------------------
 CORBA::Any *SnapClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "SnapClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "SnapClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->snap());
 	return new CORBA::Any();
 }
@@ -207,7 +211,7 @@ CORBA::Any *SnapClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const COR
 //--------------------------------------------------------
 CORBA::Any *StartClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "StartClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "StartClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->start());
 	return new CORBA::Any();
 }
@@ -225,7 +229,7 @@ CORBA::Any *StartClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CO
 //--------------------------------------------------------
 CORBA::Any *StopClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "StopClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "StopClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->stop());
 	return new CORBA::Any();
 }
@@ -243,7 +247,7 @@ CORBA::Any *StopClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const COR
 //--------------------------------------------------------
 CORBA::Any *SetROIClass::execute(Tango::DeviceImpl *device, const CORBA::Any &in_any)
 {
-	cout2 << "SetROIClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "SetROIClass::execute(): arrived" << std::endl;
 	const Tango::DevVarULongArray *argin;
 	extract(in_any, argin);
 	((static_cast<LimaDetector *>(device))->set_roi(argin));
@@ -263,7 +267,7 @@ CORBA::Any *SetROIClass::execute(Tango::DeviceImpl *device, const CORBA::Any &in
 //--------------------------------------------------------
 CORBA::Any *SetBinningClass::execute(Tango::DeviceImpl *device, const CORBA::Any &in_any)
 {
-	cout2 << "SetBinningClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "SetBinningClass::execute(): arrived" << std::endl;
 	const Tango::DevVarULongArray *argin;
 	extract(in_any, argin);
 	((static_cast<LimaDetector *>(device))->set_binning(argin));
@@ -283,7 +287,7 @@ CORBA::Any *SetBinningClass::execute(Tango::DeviceImpl *device, const CORBA::Any
 //--------------------------------------------------------
 CORBA::Any *ResetBinningClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "ResetBinningClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "ResetBinningClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->reset_binning());
 	return new CORBA::Any();
 }
@@ -301,7 +305,7 @@ CORBA::Any *ResetBinningClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(c
 //--------------------------------------------------------
 CORBA::Any *ResetROIClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "ResetROIClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "ResetROIClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->reset_roi());
 	return new CORBA::Any();
 }
@@ -319,7 +323,7 @@ CORBA::Any *ResetROIClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const
 //--------------------------------------------------------
 CORBA::Any *GetAttributeAvailableValuesClass::execute(Tango::DeviceImpl *device, const CORBA::Any &in_any)
 {
-	cout2 << "GetAttributeAvailableValuesClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "GetAttributeAvailableValuesClass::execute(): arrived" << std::endl;
 	Tango::DevString argin;
 	extract(in_any, argin);
 	return insert((static_cast<LimaDetector *>(device))->get_attribute_available_values(argin));
@@ -338,7 +342,7 @@ CORBA::Any *GetAttributeAvailableValuesClass::execute(Tango::DeviceImpl *device,
 //--------------------------------------------------------
 CORBA::Any *GetAvailableCapabilitiesClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "GetAvailableCapabilitiesClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "GetAvailableCapabilitiesClass::execute(): arrived" << std::endl;
 	return insert((static_cast<LimaDetector *>(device))->get_available_capabilities());
 }
 
@@ -355,7 +359,7 @@ CORBA::Any *GetAvailableCapabilitiesClass::execute(Tango::DeviceImpl *device, TA
 //--------------------------------------------------------
 CORBA::Any *ResetFileIndexClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "ResetFileIndexClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "ResetFileIndexClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->reset_file_index());
 	return new CORBA::Any();
 }
@@ -373,7 +377,7 @@ CORBA::Any *ResetFileIndexClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED
 //--------------------------------------------------------
 CORBA::Any *ReloadROIClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "ReloadROIClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "ReloadROIClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->reload_roi());
 	return new CORBA::Any();
 }
@@ -391,7 +395,7 @@ CORBA::Any *ReloadROIClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(cons
 //--------------------------------------------------------
 CORBA::Any *GetDataStreamsClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "GetDataStreamsClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "GetDataStreamsClass::execute(): arrived" << std::endl;
 	return insert((static_cast<LimaDetector *>(device))->get_data_streams());
 }
 
@@ -408,7 +412,7 @@ CORBA::Any *GetDataStreamsClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED
 //--------------------------------------------------------
 CORBA::Any *InitInterfaceClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(const CORBA::Any &in_any))
 {
-	cout2 << "InitInterfaceClass::execute(): arrived" << endl;
+	TANGO_LOG_INFO << "InitInterfaceClass::execute(): arrived" << std::endl;
 	((static_cast<LimaDetector *>(device))->init_interface());
 	return new CORBA::Any();
 }
@@ -419,11 +423,11 @@ CORBA::Any *InitInterfaceClass::execute(Tango::DeviceImpl *device, TANGO_UNUSED(
 //===================================================================
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::get_class_property()
- *	Description : Get the class property for specified name.
+ *	Method     : LimaDetectorClass::get_class_property()
+ *	Description: Get the class property for specified name.
  */
 //--------------------------------------------------------
-Tango::DbDatum LimaDetectorClass::get_class_property(string &prop_name)
+Tango::DbDatum LimaDetectorClass::get_class_property(std::string &prop_name)
 {
 	for (unsigned int i=0 ; i<cl_prop.size() ; i++)
 		if (cl_prop[i].name == prop_name)
@@ -434,11 +438,11 @@ Tango::DbDatum LimaDetectorClass::get_class_property(string &prop_name)
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::get_default_device_property()
- *	Description : Return the default value for device property.
+ *	Method     : LimaDetectorClass::get_default_device_property()
+ *	Description: Return the default value for device property.
  */
 //--------------------------------------------------------
-Tango::DbDatum LimaDetectorClass::get_default_device_property(string &prop_name)
+Tango::DbDatum LimaDetectorClass::get_default_device_property(std::string &prop_name)
 {
 	for (unsigned int i=0 ; i<dev_def_prop.size() ; i++)
 		if (dev_def_prop[i].name == prop_name)
@@ -449,11 +453,11 @@ Tango::DbDatum LimaDetectorClass::get_default_device_property(string &prop_name)
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::get_default_class_property()
- *	Description : Return the default value for class property.
+ *	Method     : LimaDetectorClass::get_default_class_property()
+ *	Description: Return the default value for class property.
  */
 //--------------------------------------------------------
-Tango::DbDatum LimaDetectorClass::get_default_class_property(string &prop_name)
+Tango::DbDatum LimaDetectorClass::get_default_class_property(std::string &prop_name)
 {
 	for (unsigned int i=0 ; i<cl_def_prop.size() ; i++)
 		if (cl_def_prop[i].name == prop_name)
@@ -465,8 +469,8 @@ Tango::DbDatum LimaDetectorClass::get_default_class_property(string &prop_name)
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::set_default_property()
- *	Description : Set default property (class and device) for wizard.
+ *	Method     : LimaDetectorClass::set_default_property()
+ *	Description: Set default property (class and device) for wizard.
  *                For each property, add to wizard property name and description.
  *                If default value has been set, add it to wizard property and
  *                store it in a DbDatum.
@@ -474,10 +478,10 @@ Tango::DbDatum LimaDetectorClass::get_default_class_property(string &prop_name)
 //--------------------------------------------------------
 void LimaDetectorClass::set_default_property()
 {
-	string	prop_name;
-	string	prop_desc;
-	string	prop_def;
-	vector<string>	vect_data;
+	std::string	prop_name;
+	std::string	prop_desc;
+	std::string	prop_def;
+	std::vector<std::string>	vect_data;
 
 	//	Set Default Class Properties
 
@@ -1084,8 +1088,8 @@ void LimaDetectorClass::set_default_property()
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::write_class_property()
- *	Description : Set class description fields as property in database
+ *	Method     : LimaDetectorClass::write_class_property()
+ *	Description: Set class description fields as property in database
  */
 //--------------------------------------------------------
 void LimaDetectorClass::write_class_property()
@@ -1095,26 +1099,25 @@ void LimaDetectorClass::write_class_property()
 		return;
 
 	Tango::DbData	data;
-	string	classname = get_name();
-	string	header;
-	string::size_type	start, end;
+	std::string	classname = get_name();
+	std::string	header;
 
 	//	Put title
 	Tango::DbDatum	title("ProjectTitle");
-	string	str_title("Lima Device Generic");
+	std::string	str_title("Lima Device Generic");
 	title << str_title;
 	data.push_back(title);
 
 	//	Put Description
 	Tango::DbDatum	description("Description");
-	vector<string>	str_desc;
+	std::vector<std::string>	str_desc;
 	str_desc.push_back("Generic device intented to manage Detector via Lima Framework");
 	description << str_desc;
 	data.push_back(description);
 
 	//  Put inheritance
 	Tango::DbDatum	inher_datum("InheritedFrom");
-	vector<string> inheritance;
+	std::vector<std::string> inheritance;
 	inheritance.push_back("TANGO_BASE_CLASS");
 	inher_datum << inheritance;
 	data.push_back(inher_datum);
@@ -1129,8 +1132,8 @@ void LimaDetectorClass::write_class_property()
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::device_factory()
- *	Description : Create the device object(s)
+ *	Method     : LimaDetectorClass::device_factory()
+ *	Description: Create the device object(s)
  *                and store them in the device list
  */
 //--------------------------------------------------------
@@ -1171,7 +1174,7 @@ void LimaDetectorClass::device_factory(const Tango::DevVarStringArray *devlist_p
 	//	Create devices and add it into the device list
 	for (unsigned long i=0 ; i<devlist_ptr->length() ; i++)
 	{
-		cout4 << "Device name : " << (*devlist_ptr)[i].in() << endl;
+		TANGO_LOG_DEBUG << "Device name : " << (*devlist_ptr)[i].in() << std::endl;
 		device_list.push_back(new LimaDetector(this, (*devlist_ptr)[i]));
 	}
 
@@ -1200,12 +1203,12 @@ void LimaDetectorClass::device_factory(const Tango::DevVarStringArray *devlist_p
 }
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::attribute_factory()
- *	Description : Create the attribute object(s)
+ *	Method     : LimaDetectorClass::attribute_factory()
+ *	Description: Create the attribute object(s)
  *                and store them in the attribute list
  */
 //--------------------------------------------------------
-void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
+void LimaDetectorClass::attribute_factory(std::vector<Tango::Attr *> &att_list)
 {
 	/*----- PROTECTED REGION ID(LimaDetectorClass::attribute_factory_before) ENABLED START -----*/
 	
@@ -1229,7 +1232,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for detectorDescription
 	//	delta_t	not set for detectorDescription
 	//	delta_val	not set for detectorDescription
-	
 	detectordescription->set_default_properties(detectordescription_prop);
 	//	Not Polled
 	detectordescription->set_disp_level(Tango::OPERATOR);
@@ -1253,7 +1255,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for detectorType
 	//	delta_t	not set for detectorType
 	//	delta_val	not set for detectorType
-	
 	detectortype->set_default_properties(detectortype_prop);
 	//	Not Polled
 	detectortype->set_disp_level(Tango::OPERATOR);
@@ -1277,7 +1278,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for detectorModel
 	//	delta_t	not set for detectorModel
 	//	delta_val	not set for detectorModel
-	
 	detectormodel->set_default_properties(detectormodel_prop);
 	//	Not Polled
 	detectormodel->set_disp_level(Tango::OPERATOR);
@@ -1301,7 +1301,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for detectorWidthMax
 	//	delta_t	not set for detectorWidthMax
 	//	delta_val	not set for detectorWidthMax
-	
 	detectorwidthmax->set_default_properties(detectorwidthmax_prop);
 	//	Not Polled
 	detectorwidthmax->set_disp_level(Tango::OPERATOR);
@@ -1325,7 +1324,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for detectorHeightMax
 	//	delta_t	not set for detectorHeightMax
 	//	delta_val	not set for detectorHeightMax
-	
 	detectorheightmax->set_default_properties(detectorheightmax_prop);
 	//	Not Polled
 	detectorheightmax->set_disp_level(Tango::OPERATOR);
@@ -1349,7 +1347,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for detectorPixelDepth
 	//	delta_t	not set for detectorPixelDepth
 	//	delta_val	not set for detectorPixelDepth
-	
 	detectorpixeldepth->set_default_properties(detectorpixeldepth_prop);
 	//	Not Polled
 	detectorpixeldepth->set_disp_level(Tango::OPERATOR);
@@ -1373,7 +1370,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for binnedWidthMax
 	//	delta_t	not set for binnedWidthMax
 	//	delta_val	not set for binnedWidthMax
-	
 	binnedwidthmax->set_default_properties(binnedwidthmax_prop);
 	//	Not Polled
 	binnedwidthmax->set_disp_level(Tango::OPERATOR);
@@ -1397,7 +1393,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for binnedHeightMax
 	//	delta_t	not set for binnedHeightMax
 	//	delta_val	not set for binnedHeightMax
-	
 	binnedheightmax->set_default_properties(binnedheightmax_prop);
 	//	Not Polled
 	binnedheightmax->set_disp_level(Tango::OPERATOR);
@@ -1421,7 +1416,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for triggerMode
 	//	delta_t	not set for triggerMode
 	//	delta_val	not set for triggerMode
-	
 	triggermode->set_default_properties(triggermode_prop);
 	//	Not Polled
 	triggermode->set_disp_level(Tango::OPERATOR);
@@ -1446,7 +1440,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for acquisitionMode
 	//	delta_t	not set for acquisitionMode
 	//	delta_val	not set for acquisitionMode
-	
 	acquisitionmode->set_default_properties(acquisitionmode_prop);
 	//	Not Polled
 	acquisitionmode->set_disp_level(Tango::OPERATOR);
@@ -1471,7 +1464,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for exposureTime
 	//	delta_t	not set for exposureTime
 	//	delta_val	not set for exposureTime
-	
 	exposuretime->set_default_properties(exposuretime_prop);
 	//	Not Polled
 	exposuretime->set_disp_level(Tango::OPERATOR);
@@ -1496,7 +1488,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for latencyTime
 	//	delta_t	not set for latencyTime
 	//	delta_val	not set for latencyTime
-	
 	latencytime->set_default_properties(latencytime_prop);
 	//	Not Polled
 	latencytime->set_disp_level(Tango::OPERATOR);
@@ -1521,7 +1512,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for frameRate
 	//	delta_t	not set for frameRate
 	//	delta_val	not set for frameRate
-	
 	framerate->set_default_properties(framerate_prop);
 	//	Not Polled
 	framerate->set_disp_level(Tango::EXPERT);
@@ -1546,7 +1536,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for roiX
 	//	delta_t	not set for roiX
 	//	delta_val	not set for roiX
-	
 	roix->set_default_properties(roix_prop);
 	//	Not Polled
 	roix->set_disp_level(Tango::OPERATOR);
@@ -1570,7 +1559,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for roiY
 	//	delta_t	not set for roiY
 	//	delta_val	not set for roiY
-	
 	roiy->set_default_properties(roiy_prop);
 	//	Not Polled
 	roiy->set_disp_level(Tango::OPERATOR);
@@ -1594,7 +1582,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for roiWidth
 	//	delta_t	not set for roiWidth
 	//	delta_val	not set for roiWidth
-	
 	roiwidth->set_default_properties(roiwidth_prop);
 	//	Not Polled
 	roiwidth->set_disp_level(Tango::OPERATOR);
@@ -1618,7 +1605,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for roiHeight
 	//	delta_t	not set for roiHeight
 	//	delta_val	not set for roiHeight
-	
 	roiheight->set_default_properties(roiheight_prop);
 	//	Not Polled
 	roiheight->set_disp_level(Tango::OPERATOR);
@@ -1642,7 +1628,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for binningH
 	//	delta_t	not set for binningH
 	//	delta_val	not set for binningH
-	
 	binningh->set_default_properties(binningh_prop);
 	//	Not Polled
 	binningh->set_disp_level(Tango::OPERATOR);
@@ -1666,7 +1651,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for binningV
 	//	delta_t	not set for binningV
 	//	delta_val	not set for binningV
-	
 	binningv->set_default_properties(binningv_prop);
 	//	Not Polled
 	binningv->set_disp_level(Tango::OPERATOR);
@@ -1690,7 +1674,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for nbFrames
 	//	delta_t	not set for nbFrames
 	//	delta_val	not set for nbFrames
-	
 	nbframes->set_default_properties(nbframes_prop);
 	//	Not Polled
 	nbframes->set_disp_level(Tango::OPERATOR);
@@ -1715,7 +1698,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for currentFrame
 	//	delta_t	not set for currentFrame
 	//	delta_val	not set for currentFrame
-	
 	currentframe->set_default_properties(currentframe_prop);
 	//	Not Polled
 	currentframe->set_disp_level(Tango::OPERATOR);
@@ -1739,7 +1721,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for fileGeneration
 	//	delta_t	not set for fileGeneration
 	//	delta_val	not set for fileGeneration
-	
 	filegeneration->set_default_properties(filegeneration_prop);
 	//	Not Polled
 	filegeneration->set_disp_level(Tango::EXPERT);
@@ -1764,7 +1745,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for fileFormat
 	//	delta_t	not set for fileFormat
 	//	delta_val	not set for fileFormat
-	
 	fileformat->set_default_properties(fileformat_prop);
 	//	Not Polled
 	fileformat->set_disp_level(Tango::EXPERT);
@@ -1789,7 +1769,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for filePrefix
 	//	delta_t	not set for filePrefix
 	//	delta_val	not set for filePrefix
-	
 	fileprefix->set_default_properties(fileprefix_prop);
 	//	Not Polled
 	fileprefix->set_disp_level(Tango::EXPERT);
@@ -1814,7 +1793,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for fileTargetPath
 	//	delta_t	not set for fileTargetPath
 	//	delta_val	not set for fileTargetPath
-	
 	filetargetpath->set_default_properties(filetargetpath_prop);
 	//	Not Polled
 	filetargetpath->set_disp_level(Tango::EXPERT);
@@ -1839,7 +1817,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for fileNbFrames
 	//	delta_t	not set for fileNbFrames
 	//	delta_val	not set for fileNbFrames
-	
 	filenbframes->set_default_properties(filenbframes_prop);
 	//	Not Polled
 	filenbframes->set_disp_level(Tango::EXPERT);
@@ -1864,7 +1841,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for fileExtension
 	//	delta_t	not set for fileExtension
 	//	delta_val	not set for fileExtension
-	
 	fileextension->set_default_properties(fileextension_prop);
 	//	Not Polled
 	fileextension->set_disp_level(Tango::EXPERT);
@@ -1888,7 +1864,6 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 	//	min_warning	not set for operationsList
 	//	delta_t	not set for operationsList
 	//	delta_val	not set for operationsList
-	
 	operationslist->set_default_properties(operationslist_prop);
 	//	Not Polled
 	operationslist->set_disp_level(Tango::OPERATOR);
@@ -1906,8 +1881,8 @@ void LimaDetectorClass::attribute_factory(vector<Tango::Attr *> &att_list)
 }
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::pipe_factory()
- *	Description : Create the pipe object(s)
+ *	Method     : LimaDetectorClass::pipe_factory()
+ *	Description: Create the pipe object(s)
  *                and store them in the pipe list
  */
 //--------------------------------------------------------
@@ -1926,8 +1901,8 @@ void LimaDetectorClass::pipe_factory()
 }
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::command_factory()
- *	Description : Create the command object(s)
+ *	Method     : LimaDetectorClass::command_factory()
+ *	Description: Create the command object(s)
  *                and store them in the command list
  */
 //--------------------------------------------------------
@@ -2082,19 +2057,19 @@ void LimaDetectorClass::command_factory()
  * method : 		LimaDetectorClass::create_static_attribute_list
  * description : 	Create the a list of static attributes
  *
- * @param	att_list	the ceated attribute list
+ * @param	att_list	the created attribute list
  */
 //--------------------------------------------------------
-void LimaDetectorClass::create_static_attribute_list(vector<Tango::Attr *> &att_list)
+void LimaDetectorClass::create_static_attribute_list(std::vector<Tango::Attr *> &att_list)
 {
 	for (unsigned long i=0 ; i<att_list.size() ; i++)
 	{
-		string att_name(att_list[i]->get_name());
-		transform(att_name.begin(), att_name.end(), att_name.begin(), ::tolower);
+		std::string att_name(att_list[i]->get_name());
+		std::transform(att_name.begin(), att_name.end(), att_name.begin(), ::tolower);
 		defaultAttList.push_back(att_name);
 	}
 
-	cout2 << defaultAttList.size() << " attributes in default list" << endl;
+	TANGO_LOG_INFO << defaultAttList.size() << " attributes in default list" << std::endl;
 
 	/*----- PROTECTED REGION ID(LimaDetectorClass::create_static_att_list) ENABLED START -----*/
 	
@@ -2111,26 +2086,26 @@ void LimaDetectorClass::create_static_attribute_list(vector<Tango::Attr *> &att_
  * @param	list of all attributes
  */
 //--------------------------------------------------------
-void LimaDetectorClass::erase_dynamic_attributes(const Tango::DevVarStringArray *devlist_ptr, vector<Tango::Attr *> &att_list)
+void LimaDetectorClass::erase_dynamic_attributes(const Tango::DevVarStringArray *devlist_ptr, std::vector<Tango::Attr *> &att_list)
 {
 	Tango::Util *tg = Tango::Util::instance();
 
 	for (unsigned long i=0 ; i<devlist_ptr->length() ; i++)
 	{
-		Tango::DeviceImpl *dev_impl = tg->get_device_by_name(((string)(*devlist_ptr)[i]).c_str());
+		Tango::DeviceImpl *dev_impl = tg->get_device_by_name(((std::string)(*devlist_ptr)[i]).c_str());
 		LimaDetector *dev = static_cast<LimaDetector *> (dev_impl);
 
-		vector<Tango::Attribute *> &dev_att_list = dev->get_device_attr()->get_attribute_list();
-		vector<Tango::Attribute *>::iterator ite_att;
+		std::vector<Tango::Attribute *> &dev_att_list = dev->get_device_attr()->get_attribute_list();
+		std::vector<Tango::Attribute *>::iterator ite_att;
 		for (ite_att=dev_att_list.begin() ; ite_att != dev_att_list.end() ; ++ite_att)
 		{
-			string att_name((*ite_att)->get_name_lower());
+			std::string att_name((*ite_att)->get_name_lower());
 			if ((att_name == "state") || (att_name == "status"))
 				continue;
-			vector<string>::iterator ite_str = find(defaultAttList.begin(), defaultAttList.end(), att_name);
+			std::vector<std::string>::iterator ite_str = find(defaultAttList.begin(), defaultAttList.end(), att_name);
 			if (ite_str == defaultAttList.end())
 			{
-				cout2 << att_name << " is a UNWANTED dynamic attribute for device " << (*devlist_ptr)[i] << endl;
+				TANGO_LOG_INFO << att_name << " is a UNWANTED dynamic attribute for device " << (*devlist_ptr)[i] << std::endl;
 				Tango::Attribute &att = dev->get_device_attr()->get_attr_by_name(att_name.c_str());
 				dev->remove_attribute(att_list[att.get_attr_idx()], true, false);
 				--ite_att;
@@ -2144,13 +2119,13 @@ void LimaDetectorClass::erase_dynamic_attributes(const Tango::DevVarStringArray 
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetectorClass::get_attr_object_by_name()
- *	Description : returns Tango::Attr * object found by name
+ *	Method     : LimaDetectorClass::get_attr_object_by_name()
+ *	Description: returns Tango::Attr * object found by name
  */
 //--------------------------------------------------------
-Tango::Attr *LimaDetectorClass::get_attr_object_by_name(vector<Tango::Attr *> &att_list, string attname)
+Tango::Attr *LimaDetectorClass::get_attr_object_by_name(std::vector<Tango::Attr *> &att_list, std::string attname)
 {
-	vector<Tango::Attr *>::iterator it;
+	std::vector<Tango::Attr *>::iterator it;
 	for (it=att_list.begin() ; it<att_list.end() ; ++it)
 		if ((*it)->get_name()==attname)
 			return (*it);

@@ -124,12 +124,12 @@ int LimaDetector::m_init_count = 0;
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::LimaDetector()
- *	Description : Constructors for a Tango device
+ *	Method     : LimaDetector::LimaDetector()
+ *	Description: Constructors for a Tango device
  *                implementing the classLimaDetector
  */
 //--------------------------------------------------------
-LimaDetector::LimaDetector(Tango::DeviceClass *cl, string &s)
+LimaDetector::LimaDetector(Tango::DeviceClass *cl, std::string &s)
  : TANGO_BASE_CLASS(cl, s.c_str())
 {
 	/*----- PROTECTED REGION ID(LimaDetector::constructor_1) ENABLED START -----*/
@@ -155,16 +155,21 @@ LimaDetector::LimaDetector(Tango::DeviceClass *cl, const char *s, const char *d)
 	
 	/*----- PROTECTED REGION END -----*/	//	LimaDetector::constructor_3
 }
+//--------------------------------------------------------
+LimaDetector::~LimaDetector()
+{
+	delete_device();
+}
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::delete_device()
- *	Description : will be called at device destruction or at init command
+ *	Method     : LimaDetector::delete_device()
+ *	Description: will be called at device destruction or at init command
  */
 //--------------------------------------------------------
 void LimaDetector::delete_device()
 {
-	DEBUG_STREAM << "LimaDetector::delete_device() " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::delete_device() " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::delete_device) ENABLED START -----*/
 
     yat::AutoMutex<> _lock(ControlFactory::instance().get_global_mutex());
@@ -232,13 +237,13 @@ void LimaDetector::delete_device()
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::init_device()
- *	Description : will be called at device initialization.
+ *	Method     : LimaDetector::init_device()
+ *	Description: will be called at device initialization.
  */
 //--------------------------------------------------------
 void LimaDetector::init_device()
 {
-	DEBUG_STREAM << "LimaDetector::init_device() create device " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::init_device() create device " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::init_device_before) ENABLED START -----*/
 
     yat::AutoMutex<> _lock(ControlFactory::instance().get_global_mutex());
@@ -257,11 +262,11 @@ void LimaDetector::init_device()
 	create_log_info_attributes();
 
 	/*----- PROTECTED REGION END -----*/	//	LimaDetector::init_device_before
-	
+
 
 	//	Get the device properties from database
 	get_device_property();
-	
+
 	/*----- PROTECTED REGION ID(LimaDetector::init_device) ENABLED START -----*/
 
 	//ensure these "string" properties are upcase 
@@ -523,8 +528,8 @@ void LimaDetector::init_device()
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::get_device_property()
- *	Description : Read database to initialize property data members.
+ *	Method     : LimaDetector::get_device_property()
+ *	Description: Read database to initialize property data members.
  */
 //--------------------------------------------------------
 void LimaDetector::get_device_property()
@@ -587,7 +592,7 @@ void LimaDetector::get_device_property()
 		//	Call database and extract values
 		if (Tango::Util::instance()->_UseDb==true)
 			get_db_device()->get_property(dev_prop);
-	
+
 		//	get instance on LimaDetectorClass to get class property
 		Tango::DbDatum	def_prop, cl_prop;
 		LimaDetectorClass	*ds_class =
@@ -1130,13 +1135,13 @@ void LimaDetector::get_device_property()
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::always_executed_hook()
- *	Description : method always executed before any command is executed
+ *	Method     : LimaDetector::always_executed_hook()
+ *	Description: method always executed before any command is executed
  */
 //--------------------------------------------------------
 void LimaDetector::always_executed_hook()
 {
-	DEBUG_STREAM << "LimaDetector::always_executed_hook()  " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::always_executed_hook()  " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::always_executed_hook) ENABLED START -----*/
 
     //- update state
@@ -1147,13 +1152,13 @@ void LimaDetector::always_executed_hook()
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::read_attr_hardware()
- *	Description : Hardware acquisition for attributes
+ *	Method     : LimaDetector::read_attr_hardware()
+ *	Description: Hardware acquisition for attributes
  */
 //--------------------------------------------------------
-void LimaDetector::read_attr_hardware(TANGO_UNUSED(vector<long> &attr_list))
+void LimaDetector::read_attr_hardware(TANGO_UNUSED(std::vector<long> &attr_list))
 {
-	DEBUG_STREAM << "LimaDetector::read_attr_hardware(vector<long> &attr_list) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_attr_hardware(std::vector<long> &attr_list) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_attr_hardware) ENABLED START -----*/
 	
 	//	Add your own code
@@ -1162,13 +1167,13 @@ void LimaDetector::read_attr_hardware(TANGO_UNUSED(vector<long> &attr_list))
 }
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::write_attr_hardware()
- *	Description : Hardware writing for attributes
+ *	Method     : LimaDetector::write_attr_hardware()
+ *	Description: Hardware writing for attributes
  */
 //--------------------------------------------------------
-void LimaDetector::write_attr_hardware(TANGO_UNUSED(vector<long> &attr_list))
+void LimaDetector::write_attr_hardware(TANGO_UNUSED(std::vector<long> &attr_list))
 {
-	DEBUG_STREAM << "LimaDetector::write_attr_hardware(vector<long> &attr_list) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_attr_hardware(std::vector<long> &attr_list) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::write_attr_hardware) ENABLED START -----*/
 	
 	//	Add your own code
@@ -1187,7 +1192,7 @@ void LimaDetector::write_attr_hardware(TANGO_UNUSED(vector<long> &attr_list))
 //--------------------------------------------------------
 void LimaDetector::read_detectorDescription(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_detectorDescription(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_detectorDescription(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_detectorDescription) ENABLED START -----*/
     try
     {
@@ -1216,7 +1221,7 @@ void LimaDetector::read_detectorDescription(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_detectorType(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_detectorType(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_detectorType(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_detectorType) ENABLED START -----*/
     try
     {
@@ -1257,7 +1262,7 @@ void LimaDetector::read_detectorType(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_detectorModel(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_detectorModel(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_detectorModel(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_detectorModel) ENABLED START -----*/
     try
     {
@@ -1298,7 +1303,7 @@ void LimaDetector::read_detectorModel(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_detectorWidthMax(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_detectorWidthMax(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_detectorWidthMax(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_detectorWidthMax) ENABLED START -----*/
     try
     {
@@ -1339,7 +1344,7 @@ void LimaDetector::read_detectorWidthMax(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_detectorHeightMax(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_detectorHeightMax(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_detectorHeightMax(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_detectorHeightMax) ENABLED START -----*/
     try
     {
@@ -1380,7 +1385,7 @@ void LimaDetector::read_detectorHeightMax(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_detectorPixelDepth(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_detectorPixelDepth(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_detectorPixelDepth(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_detectorPixelDepth) ENABLED START -----*/
     try
     {
@@ -1421,7 +1426,7 @@ void LimaDetector::read_detectorPixelDepth(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_binnedWidthMax(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_binnedWidthMax(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_binnedWidthMax(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_binnedWidthMax) ENABLED START -----*/
     try
     {
@@ -1465,7 +1470,7 @@ void LimaDetector::read_binnedWidthMax(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_binnedHeightMax(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_binnedHeightMax(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_binnedHeightMax(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_binnedHeightMax) ENABLED START -----*/
     try
     {
@@ -1509,7 +1514,7 @@ void LimaDetector::read_binnedHeightMax(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_triggerMode(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_triggerMode(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_triggerMode(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_triggerMode) ENABLED START -----*/
     try
     {
@@ -1567,7 +1572,7 @@ void LimaDetector::read_triggerMode(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_triggerMode(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_triggerMode(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_triggerMode(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevString	w_val;
 	attr.get_write_value(w_val);
@@ -1651,7 +1656,7 @@ void LimaDetector::write_triggerMode(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_acquisitionMode(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_acquisitionMode(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_acquisitionMode(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_acquisitionMode) ENABLED START -----*/
     try
     {
@@ -1692,7 +1697,7 @@ void LimaDetector::read_acquisitionMode(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_acquisitionMode(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_acquisitionMode(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_acquisitionMode(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevString	w_val;
 	attr.get_write_value(w_val);
@@ -1813,7 +1818,7 @@ void LimaDetector::write_acquisitionMode(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_exposureTime(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_exposureTime(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_exposureTime(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_exposureTime) ENABLED START -----*/
     try
     {
@@ -1850,7 +1855,7 @@ void LimaDetector::read_exposureTime(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_exposureTime(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_exposureTime(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_exposureTime(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevDouble	w_val;
 	attr.get_write_value(w_val);
@@ -1892,7 +1897,7 @@ void LimaDetector::write_exposureTime(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_latencyTime(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_latencyTime(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_latencyTime(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_latencyTime) ENABLED START -----*/
     try
     {
@@ -1929,7 +1934,7 @@ void LimaDetector::read_latencyTime(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_latencyTime(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_latencyTime(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_latencyTime(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevDouble	w_val;
 	attr.get_write_value(w_val);
@@ -1963,7 +1968,7 @@ void LimaDetector::write_latencyTime(Tango::WAttribute &attr)
 //--------------------------------------------------------
 /**
  *	Read attribute frameRate related method
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevDouble
  *	Attr type:	Scalar
@@ -1971,7 +1976,7 @@ void LimaDetector::write_latencyTime(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_frameRate(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_frameRate(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_frameRate(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_frameRate) ENABLED START -----*/
     try
     {
@@ -1998,7 +2003,7 @@ void LimaDetector::read_frameRate(Tango::Attribute &attr)
 //--------------------------------------------------------
 /**
  *	Write attribute frameRate related method
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevDouble
  *	Attr type:	Scalar
@@ -2006,7 +2011,7 @@ void LimaDetector::read_frameRate(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_frameRate(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_frameRate(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_frameRate(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevDouble	w_val;
 	attr.get_write_value(w_val);
@@ -2051,7 +2056,7 @@ void LimaDetector::write_frameRate(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_roiX(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_roiX(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_roiX(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_roiX) ENABLED START -----*/
     try
     {
@@ -2083,7 +2088,7 @@ void LimaDetector::read_roiX(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_roiY(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_roiY(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_roiY(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_roiY) ENABLED START -----*/
     try
     {
@@ -2115,7 +2120,7 @@ void LimaDetector::read_roiY(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_roiWidth(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_roiWidth(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_roiWidth(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_roiWidth) ENABLED START -----*/
     try
     {
@@ -2147,7 +2152,7 @@ void LimaDetector::read_roiWidth(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_roiHeight(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_roiHeight(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_roiHeight(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_roiHeight) ENABLED START -----*/
     try
     {
@@ -2179,7 +2184,7 @@ void LimaDetector::read_roiHeight(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_binningH(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_binningH(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_binningH(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_binningH) ENABLED START -----*/
     try
     {
@@ -2211,7 +2216,7 @@ void LimaDetector::read_binningH(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_binningV(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_binningV(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_binningV(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_binningV) ENABLED START -----*/
     try
     {
@@ -2243,7 +2248,7 @@ void LimaDetector::read_binningV(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_nbFrames(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_nbFrames(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_nbFrames(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_nbFrames) ENABLED START -----*/
     int nbframes = 0;
     try
@@ -2275,7 +2280,7 @@ void LimaDetector::read_nbFrames(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_nbFrames(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_nbFrames(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_nbFrames(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevLong	w_val;
 	attr.get_write_value(w_val);
@@ -2311,7 +2316,7 @@ void LimaDetector::write_nbFrames(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_currentFrame(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_currentFrame(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_currentFrame(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_currentFrame) ENABLED START -----*/
     try
     {
@@ -2341,7 +2346,7 @@ void LimaDetector::read_currentFrame(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_fileGeneration(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_fileGeneration(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_fileGeneration(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_fileGeneration) ENABLED START -----*/
     try
     {
@@ -2372,7 +2377,7 @@ void LimaDetector::read_fileGeneration(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_fileGeneration(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_fileGeneration(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_fileGeneration(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevBoolean	w_val;
 	attr.get_write_value(w_val);
@@ -2408,7 +2413,7 @@ void LimaDetector::write_fileGeneration(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_fileFormat(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_fileFormat(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_fileFormat(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_fileFormat) ENABLED START -----*/
     try
     {
@@ -2438,7 +2443,7 @@ void LimaDetector::read_fileFormat(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_fileFormat(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_fileFormat(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_fileFormat(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevString	w_val;
 	attr.get_write_value(w_val);
@@ -2499,7 +2504,7 @@ void LimaDetector::write_fileFormat(Tango::WAttribute &attr)
 //--------------------------------------------------------
 /**
  *	Read attribute filePrefix related method
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevString
  *	Attr type:	Scalar
@@ -2507,7 +2512,7 @@ void LimaDetector::write_fileFormat(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_filePrefix(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_filePrefix(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_filePrefix(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_filePrefix) ENABLED START -----*/
     try
     {
@@ -2529,7 +2534,7 @@ void LimaDetector::read_filePrefix(Tango::Attribute &attr)
 //--------------------------------------------------------
 /**
  *	Write attribute filePrefix related method
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevString
  *	Attr type:	Scalar
@@ -2537,7 +2542,7 @@ void LimaDetector::read_filePrefix(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_filePrefix(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_filePrefix(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_filePrefix(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevString	w_val;
 	attr.get_write_value(w_val);
@@ -2564,7 +2569,7 @@ void LimaDetector::write_filePrefix(Tango::WAttribute &attr)
 //--------------------------------------------------------
 /**
  *	Read attribute fileTargetPath related method
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevString
  *	Attr type:	Scalar
@@ -2572,7 +2577,7 @@ void LimaDetector::write_filePrefix(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_fileTargetPath(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_fileTargetPath(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_fileTargetPath(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_fileTargetPath) ENABLED START -----*/
     try
     {
@@ -2594,7 +2599,7 @@ void LimaDetector::read_fileTargetPath(Tango::Attribute &attr)
 //--------------------------------------------------------
 /**
  *	Write attribute fileTargetPath related method
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevString
  *	Attr type:	Scalar
@@ -2602,7 +2607,7 @@ void LimaDetector::read_fileTargetPath(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_fileTargetPath(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_fileTargetPath(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_fileTargetPath(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevString	w_val;
 	attr.get_write_value(w_val);
@@ -2629,7 +2634,7 @@ void LimaDetector::write_fileTargetPath(Tango::WAttribute &attr)
 //--------------------------------------------------------
 /**
  *	Read attribute fileNbFrames related method
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevLong
  *	Attr type:	Scalar
@@ -2637,7 +2642,7 @@ void LimaDetector::write_fileTargetPath(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_fileNbFrames(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_fileNbFrames(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_fileNbFrames(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_fileNbFrames) ENABLED START -----*/
     try
     {
@@ -2659,7 +2664,7 @@ void LimaDetector::read_fileNbFrames(Tango::Attribute &attr)
 //--------------------------------------------------------
 /**
  *	Write attribute fileNbFrames related method
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevLong
  *	Attr type:	Scalar
@@ -2667,7 +2672,7 @@ void LimaDetector::read_fileNbFrames(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::write_fileNbFrames(Tango::WAttribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::write_fileNbFrames(Tango::WAttribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::write_fileNbFrames(Tango::WAttribute &attr) entering... " << std::endl;
 	//	Retrieve write value
 	Tango::DevLong	w_val;
 	attr.get_write_value(w_val);
@@ -2702,7 +2707,7 @@ void LimaDetector::write_fileNbFrames(Tango::WAttribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_fileExtension(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_fileExtension(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_fileExtension(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_fileExtension) ENABLED START -----*/
     try
     {
@@ -2732,7 +2737,7 @@ void LimaDetector::read_fileExtension(Tango::Attribute &attr)
 //--------------------------------------------------------
 void LimaDetector::read_operationsList(Tango::Attribute &attr)
 {
-	DEBUG_STREAM << "LimaDetector::read_operationsList(Tango::Attribute &attr) entering... " << endl;
+	DEBUG_STREAM << "LimaDetector::read_operationsList(Tango::Attribute &attr) entering... " << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::read_operationsList) ENABLED START -----*/
 	try
 	{
@@ -2776,8 +2781,8 @@ void LimaDetector::read_operationsList(Tango::Attribute &attr)
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::add_dynamic_attributes()
- *	Description : Create the dynamic attributes if any
+ *	Method     : LimaDetector::add_dynamic_attributes()
+ *	Description: Create the dynamic attributes if any
  *                for specified device.
  */
 //--------------------------------------------------------
@@ -2800,7 +2805,7 @@ void LimaDetector::add_dynamic_attributes()
 //--------------------------------------------------------
 Tango::DevState LimaDetector::dev_state()
 {
-	DEBUG_STREAM << "LimaDetector::State()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::State()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::dev_state) ENABLED START -----*/
 
     Tango::DevState argout = DeviceImpl::dev_state();
@@ -2859,7 +2864,7 @@ Tango::DevState LimaDetector::dev_state()
 //--------------------------------------------------------
 void LimaDetector::prepare()
 {
-	DEBUG_STREAM << "LimaDetector::Prepare()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::Prepare()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::prepare) ENABLED START -----*/
     try
     {
@@ -2917,7 +2922,7 @@ void LimaDetector::prepare()
 //--------------------------------------------------------
 void LimaDetector::snap()
 {
-	DEBUG_STREAM << "LimaDetector::Snap()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::Snap()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::snap) ENABLED START -----*/
     try
     {
@@ -2998,7 +3003,7 @@ void LimaDetector::snap()
 //--------------------------------------------------------
 void LimaDetector::start()
 {
-	DEBUG_STREAM << "LimaDetector::Start()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::Start()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::start) ENABLED START -----*/
     try
     {
@@ -3057,7 +3062,7 @@ void LimaDetector::start()
 //--------------------------------------------------------
 void LimaDetector::stop()
 {
-	DEBUG_STREAM << "LimaDetector::Stop()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::Stop()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::stop) ENABLED START -----*/
     try
     {
@@ -3096,7 +3101,7 @@ void LimaDetector::stop()
 //--------------------------------------------------------
 void LimaDetector::set_roi(const Tango::DevVarULongArray *argin)
 {
-	DEBUG_STREAM << "LimaDetector::SetROI()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::SetROI()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::set_roi) ENABLED START -----*/
     try
     {
@@ -3153,12 +3158,12 @@ void LimaDetector::set_roi(const Tango::DevVarULongArray *argin)
  *	Command SetBinning related method
  *	Description: Define a binning Horizontal (x) & Vertical (y) for the image. <br>
  *
- *	@param argin 
+ *	@param argin
  */
 //--------------------------------------------------------
 void LimaDetector::set_binning(const Tango::DevVarULongArray *argin)
 {
-	DEBUG_STREAM << "LimaDetector::SetBinning()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::SetBinning()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::set_binning) ENABLED START -----*/
     try
     {
@@ -3220,7 +3225,7 @@ void LimaDetector::set_binning(const Tango::DevVarULongArray *argin)
 //--------------------------------------------------------
 void LimaDetector::reset_binning()
 {
-	DEBUG_STREAM << "LimaDetector::ResetBinning()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::ResetBinning()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::reset_binning) ENABLED START -----*/
     try
     {
@@ -3250,7 +3255,7 @@ void LimaDetector::reset_binning()
 //--------------------------------------------------------
 void LimaDetector::reset_roi()
 {
-	DEBUG_STREAM << "LimaDetector::ResetROI()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::ResetROI()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::reset_roi) ENABLED START -----*/
     try
     {
@@ -3287,7 +3292,7 @@ void LimaDetector::reset_roi()
 Tango::DevVarStringArray *LimaDetector::get_attribute_available_values(Tango::DevString argin)
 {
 	Tango::DevVarStringArray *argout;
-	DEBUG_STREAM << "LimaDetector::GetAttributeAvailableValues()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::GetAttributeAvailableValues()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::get_attribute_available_values) ENABLED START -----*/
     argout = new Tango::DevVarStringArray();
     try
@@ -3362,7 +3367,7 @@ Tango::DevVarStringArray *LimaDetector::get_attribute_available_values(Tango::De
 Tango::DevVarStringArray *LimaDetector::get_available_capabilities()
 {
 	Tango::DevVarStringArray *argout;
-	DEBUG_STREAM << "LimaDetector::GetAvailableCapabilities()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::GetAvailableCapabilities()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::get_available_capabilities) ENABLED START -----*/
     argout = new Tango::DevVarStringArray();
 	try
@@ -3434,7 +3439,7 @@ Tango::DevVarStringArray *LimaDetector::get_available_capabilities()
 //--------------------------------------------------------
 void LimaDetector::reset_file_index()
 {
-	DEBUG_STREAM << "LimaDetector::ResetFileIndex()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::ResetFileIndex()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::reset_file_index) ENABLED START -----*/
     try
     {
@@ -3456,7 +3461,7 @@ void LimaDetector::reset_file_index()
 //--------------------------------------------------------
 void LimaDetector::reload_roi()
 {
-	DEBUG_STREAM << "LimaDetector::ReloadROI()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::ReloadROI()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::reload_roi) ENABLED START -----*/
     try
     {
@@ -3501,13 +3506,13 @@ void LimaDetector::reload_roi()
  *	Command GetDataStreams related method
  *	Description: Returns the flyscan data streams associated with this device.
  *
- *	@returns 
+ *	@returns
  */
 //--------------------------------------------------------
 Tango::DevVarStringArray *LimaDetector::get_data_streams()
 {
 	Tango::DevVarStringArray *argout;
-	DEBUG_STREAM << "LimaDetector::GetDataStreams()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::GetDataStreams()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::get_data_streams) ENABLED START -----*/
     argout = new Tango::DevVarStringArray(1);
     argout->length(1);
@@ -3541,7 +3546,7 @@ Tango::DevVarStringArray *LimaDetector::get_data_streams()
 //--------------------------------------------------------
 void LimaDetector::init_interface()
 {
-	DEBUG_STREAM << "LimaDetector::InitInterface()  - " << device_name << endl;
+	DEBUG_STREAM << "LimaDetector::InitInterface()  - " << device_name << std::endl;
 	/*----- PROTECTED REGION ID(LimaDetector::init_interface) ENABLED START -----*/
     try
     {
@@ -3611,8 +3616,8 @@ void LimaDetector::init_interface()
 }
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::add_dynamic_commands()
- *	Description : Create the dynamic commands if any
+ *	Method     : LimaDetector::add_dynamic_commands()
+ *	Description: Create the dynamic commands if any
  *                for specified device.
  */
 //--------------------------------------------------------
