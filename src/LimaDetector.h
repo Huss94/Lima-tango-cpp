@@ -104,6 +104,7 @@ using namespace std;
  *    Generic device intented to manage Detector via Lima Framework
  */
 
+
 namespace LimaDetector_ns
 {
 /*----- PROTECTED REGION ID(LimaDetector::Additional Class Declarations) ENABLED START -----*/
@@ -161,7 +162,7 @@ public:
 	//  - Obj<BR>
 	//  - Funct<BR>
 	//  - FileLine<BR>
-	vector<string>	debugFormats;
+	std::vector<std::string>	debugFormats;
 	//	DebugLevels:	Define Lima verbose level of traces.<BR>
 	//  Availables values :<BR>
 	//  - Fatal<BR>
@@ -172,7 +173,7 @@ public:
 	//  - Param<BR>
 	//  - Return<BR>
 	//  - Always<BR>
-	vector<string>	debugLevels;
+	std::vector<std::string>	debugLevels;
 	//	DebugModules:	Define modules that we need to have some debug traces.<BR>
 	//  Availables values :<BR>
 	//  - None<BR>
@@ -180,9 +181,9 @@ public:
 	//  - Control<BR>
 	//  - Common<BR>
 	//  - Camera<BR>
-	vector<string>	debugModules;
+	std::vector<std::string>	debugModules;
 	//	DetectorDescription:	Detector user-defined text to identify the engine.
-	string	detectorDescription;
+	std::string	detectorDescription;
 	//	DetectorPixelDepth:	Define the pixel depth of the detector : <br>
 	//  Availables values : <br>
 	//  - 8 <br>
@@ -193,7 +194,7 @@ public:
 	//  - 24S<br>
 	//  - 32<br>
 	//  - 32S<br>
-	string	detectorPixelDepth;
+	std::string	detectorPixelDepth;
 	//	DetectorType:	Define the type of the connected Detector .<BR>
 	//  Availables types :<BR>
 	//  - AndorCCD<BR>
@@ -219,7 +220,7 @@ public:
 	//  - Ufxc<BR>
 	//  - UviewCCD<BR>
 	//  - XpadPixelDetector<BR>
-	string	detectorType;
+	std::string	detectorType;
 	//	DetectorVideoMode:	Define the format of video stream: <br>
 	//  Availables values :<br>
 	//  - NONE<BR>
@@ -243,7 +244,7 @@ public:
 	//  Nota:<br>
 	//  This property is usefull only for detectors having video capabilities.<BR>
 	//  Otherwise, use only NONE.
-	string	detectorVideoMode;
+	std::string	detectorVideoMode;
 	//	ExpertAllowHwVideoExposureTime:	Enables the direct writing of exposureTime to the hardware when operating in Video mode.
 	Tango::DevBoolean	expertAllowHwVideoExposureTime;
 	//	ExpertAllowMixedRoiBinning:	Define whether the simultaneous use of binning and ROI is allowed
@@ -263,27 +264,27 @@ public:
 	//  - EDF<BR>
 	//  - NXS<BR>
 	//  - RAW<BR>
-	string	fileFormat;
+	std::string	fileFormat;
 	//	FileIndexPattern:	Define the pattern of the index used for image files names.<br>
 	//  <br>
 	//  Nota :<br>
 	//  %04d mean that file name index will be end with exactly  4 digits filled by `0` if necessary .<br>
-	string	fileIndexPattern;
+	std::string	fileIndexPattern;
 	//	FileManagedMode:	Define the File managed Mode :<br>
 	//  - HARDWARE : <br>
 	//  - SOFTWARE  : <br>
-	string	fileManagedMode;
+	std::string	fileManagedMode;
 	//	FileMemoryMode:	Available only for Nexus format : set the SetDataItemMemoryMode().<br>
 	//  Available values :<br>
 	//  - COPY<br>
 	//  - NO_COPY
-	string	fileMemoryMode;
+	std::string	fileMemoryMode;
 	//	FileNbFrames:	Define the nombre of frames to push in each saving file.
 	Tango::DevLong	fileNbFrames;
 	//	FilePrefix:	Define the prefix used for the image files name.
-	string	filePrefix;
+	std::string	filePrefix;
 	//	FileTargetPath:	Define the Path where Files will be generated, only when savingFile is checked.
-	string	fileTargetPath;
+	std::string	fileTargetPath;
 	//	FileTimestampEnabled:	Define wether the timestamp is requested in the Nexus file or not<br>
 	Tango::DevBoolean	fileTimestampEnabled;
 	//	FileWriteMode:	Available only for Nexus format : set the SetWriteMode(). <br>
@@ -291,22 +292,22 @@ public:
 	//  - ASYNCHRONOUS<br>
 	//  - SYNCHRONOUS<br>
 	//  - DELAYED
-	string	fileWriteMode;
+	std::string	fileWriteMode;
 	//	ImageOpMode:	Define ImageOpMode for Roi/Binning/etc...  :<br>
 	//  Availables values :<br>
 	//  - HardOnly<br>
 	//  - SoftOnly<br>
 	//  - HardAndSoft<br>
-	string	imageOpMode;
+	std::string	imageOpMode;
 	//	ImageSource:	Choose the source of Data given to the image attribute :<br>
 	//  - VIDEO : use ctVideo->LastImage()<br>
 	//  - ACQUISITION : use ctControl->ReadImage()
-	string	imageSource;
+	std::string	imageSource;
 	//	MemorizedAcquisitionMode:	Memorize/Define the acquisitionMode attribute at Init device<br>
 	//  Availables values :<br>
 	//  - SINGLE<br>
 	//  - ACCUMULATION<br>
-	string	memorizedAcquisitionMode;
+	std::string	memorizedAcquisitionMode;
 	//	MemorizedBinningH:	Memorize/Define the Binning Horizontal value of the Acquisition<br>
 	Tango::DevUShort	memorizedBinningH;
 	//	MemorizedBinningV:	Memorize/Define the Binning Vertical value of the Acquisition<br>
@@ -331,7 +332,7 @@ public:
 	//  <br>
 	//  Nota:<br>
 	//  if any roi value is <0, then we consider all detector area as Roi.
-	vector<Tango::DevShort>	memorizedRoi;
+	std::vector<Tango::DevShort>	memorizedRoi;
 	//	MemorizedShutterCloseTime:	Memorize/Define the shutterCloseTime attribute at Init device<br>
 	Tango::DevDouble	memorizedShutterCloseTime;
 	//	MemorizedShutterMode:	Memorize/Define the shutterMode attribute at Init device<br>
@@ -339,7 +340,7 @@ public:
 	//  - MANUAL<br>
 	//  - AUTO_FRAME<br>
 	//  - AUTO_SEQUENCE
-	string	memorizedShutterMode;
+	std::string	memorizedShutterMode;
 	//	MemorizedShutterOpenTime:	Memorize/Define the shutterOpenTime attribute at Init device<br>
 	Tango::DevDouble	memorizedShutterOpenTime;
 	//	MemorizedTriggerMode:	Memorize/Define the triggerMode attribute at Init device<br>
@@ -351,11 +352,11 @@ public:
 	//  - INTERNAL_MULTI<br>
 	//  - EXTERNAL_START_STOP<br>
 	//  - EXTERNAL_READOUT<br>
-	string	memorizedTriggerMode;
+	std::string	memorizedTriggerMode;
 	//	SpecialDisplayType:	Special type of the image attribute for display and saving (NOT_USED, FLOAT, ...)
-	string	specialDisplayType;
+	std::string	specialDisplayType;
 	//	SpoolID:	
-	string	spoolID;
+	std::string	spoolID;
 
 //	Attribute data members
 public:
@@ -396,7 +397,7 @@ public:
 	 *	@param cl	Class.
 	 *	@param s 	Device Name
 	 */
-	LimaDetector(Tango::DeviceClass *cl,string &s);
+	LimaDetector(Tango::DeviceClass *cl,std::string &s);
 	/**
 	 * Constructs a newly device object.
 	 *
@@ -415,7 +416,7 @@ public:
 	/**
 	 * The device object destructor.
 	 */
-	~LimaDetector() {delete_device();};
+	~LimaDetector();
 
 
 //	Miscellaneous methods
@@ -442,18 +443,18 @@ public:
 public:
 	//--------------------------------------------------------
 	/*
-	 *	Method      : LimaDetector::read_attr_hardware()
-	 *	Description : Hardware acquisition for attributes.
+	 *	Method     : LimaDetector::read_attr_hardware()
+	 *	Description: Hardware acquisition for attributes.
 	 */
 	//--------------------------------------------------------
-	virtual void read_attr_hardware(vector<long> &attr_list);
+	virtual void read_attr_hardware(std::vector<long> &attr_list);
 	//--------------------------------------------------------
 	/*
-	 *	Method      : LimaDetector::write_attr_hardware()
-	 *	Description : Hardware writing for attributes.
+	 *	Method     : LimaDetector::write_attr_hardware()
+	 *	Description: Hardware writing for attributes.
 	 */
 	//--------------------------------------------------------
-	virtual void write_attr_hardware(vector<long> &attr_list);
+	virtual void write_attr_hardware(std::vector<long> &attr_list);
 
 /**
  *	Attribute detectorDescription related methods
@@ -569,7 +570,7 @@ public:
 	virtual bool is_latencyTime_allowed(Tango::AttReqType type);
 /**
  *	Attribute frameRate related methods
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevDouble
  *	Attr type:	Scalar
@@ -672,7 +673,7 @@ public:
 	virtual bool is_fileFormat_allowed(Tango::AttReqType type);
 /**
  *	Attribute filePrefix related methods
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevString
  *	Attr type:	Scalar
@@ -682,7 +683,7 @@ public:
 	virtual bool is_filePrefix_allowed(Tango::AttReqType type);
 /**
  *	Attribute fileTargetPath related methods
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevString
  *	Attr type:	Scalar
@@ -692,7 +693,7 @@ public:
 	virtual bool is_fileTargetPath_allowed(Tango::AttReqType type);
 /**
  *	Attribute fileNbFrames related methods
- *	Description: 
+ *
  *
  *	Data type:	Tango::DevLong
  *	Attr type:	Scalar
@@ -722,8 +723,8 @@ public:
 
 	//--------------------------------------------------------
 	/**
-	 *	Method      : LimaDetector::add_dynamic_attributes()
-	 *	Description : Add dynamic attributes if any.
+	 *	Method     : LimaDetector::add_dynamic_attributes()
+	 *	Description: Add dynamic attributes if any.
 	 */
 	//--------------------------------------------------------
 	void add_dynamic_attributes();
@@ -783,7 +784,7 @@ public:
 	 *	Command SetBinning related method
 	 *	Description: Define a binning Horizontal (x) & Vertical (y) for the image. <br>
 	 *
-	 *	@param argin 
+	 *	@param argin
 	 */
 	virtual void set_binning(const Tango::DevVarULongArray *argin);
 	virtual bool is_SetBinning_allowed(const CORBA::Any &any);
@@ -842,7 +843,7 @@ public:
 	 *	Command GetDataStreams related method
 	 *	Description: Returns the flyscan data streams associated with this device.
 	 *
-	 *	@returns 
+	 *	@returns
 	 */
 	virtual Tango::DevVarStringArray *get_data_streams();
 	virtual bool is_GetDataStreams_allowed(const CORBA::Any &any);
@@ -857,8 +858,8 @@ public:
 
 	//--------------------------------------------------------
 	/**
-	 *	Method      : LimaDetector::add_dynamic_commands()
-	 *	Description : Add dynamic commands if any.
+	 *	Method     : LimaDetector::add_dynamic_commands()
+	 *	Description: Add dynamic commands if any.
 	 */
 	//--------------------------------------------------------
 	void add_dynamic_commands();

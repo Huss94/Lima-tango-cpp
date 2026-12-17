@@ -64,8 +64,8 @@ class detectorDescriptionAttrib: public Tango::Attr
 {
 public:
 	detectorDescriptionAttrib():Attr("detectorDescription",
-			Tango::DEV_STRING, Tango::READ) {};
-	~detectorDescriptionAttrib() {};
+			Tango::DEV_STRING, Tango::READ) {}
+	~detectorDescriptionAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_detectorDescription(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -77,8 +77,8 @@ class detectorTypeAttrib: public Tango::Attr
 {
 public:
 	detectorTypeAttrib():Attr("detectorType",
-			Tango::DEV_STRING, Tango::READ) {};
-	~detectorTypeAttrib() {};
+			Tango::DEV_STRING, Tango::READ) {}
+	~detectorTypeAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_detectorType(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -90,8 +90,8 @@ class detectorModelAttrib: public Tango::Attr
 {
 public:
 	detectorModelAttrib():Attr("detectorModel",
-			Tango::DEV_STRING, Tango::READ) {};
-	~detectorModelAttrib() {};
+			Tango::DEV_STRING, Tango::READ) {}
+	~detectorModelAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_detectorModel(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -103,8 +103,8 @@ class detectorWidthMaxAttrib: public Tango::Attr
 {
 public:
 	detectorWidthMaxAttrib():Attr("detectorWidthMax",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~detectorWidthMaxAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~detectorWidthMaxAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_detectorWidthMax(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -116,8 +116,8 @@ class detectorHeightMaxAttrib: public Tango::Attr
 {
 public:
 	detectorHeightMaxAttrib():Attr("detectorHeightMax",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~detectorHeightMaxAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~detectorHeightMaxAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_detectorHeightMax(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -129,8 +129,8 @@ class detectorPixelDepthAttrib: public Tango::Attr
 {
 public:
 	detectorPixelDepthAttrib():Attr("detectorPixelDepth",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~detectorPixelDepthAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~detectorPixelDepthAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_detectorPixelDepth(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -142,8 +142,8 @@ class binnedWidthMaxAttrib: public Tango::Attr
 {
 public:
 	binnedWidthMaxAttrib():Attr("binnedWidthMax",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~binnedWidthMaxAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~binnedWidthMaxAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_binnedWidthMax(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -155,8 +155,8 @@ class binnedHeightMaxAttrib: public Tango::Attr
 {
 public:
 	binnedHeightMaxAttrib():Attr("binnedHeightMax",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~binnedHeightMaxAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~binnedHeightMaxAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_binnedHeightMax(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -168,8 +168,8 @@ class triggerModeAttrib: public Tango::Attr
 {
 public:
 	triggerModeAttrib():Attr("triggerMode",
-			Tango::DEV_STRING, Tango::READ_WRITE) {};
-	~triggerModeAttrib() {};
+			Tango::DEV_STRING, Tango::READ_WRITE) {}
+	~triggerModeAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_triggerMode(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -183,8 +183,8 @@ class acquisitionModeAttrib: public Tango::Attr
 {
 public:
 	acquisitionModeAttrib():Attr("acquisitionMode",
-			Tango::DEV_STRING, Tango::READ_WRITE) {};
-	~acquisitionModeAttrib() {};
+			Tango::DEV_STRING, Tango::READ_WRITE) {}
+	~acquisitionModeAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_acquisitionMode(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -198,8 +198,8 @@ class exposureTimeAttrib: public Tango::Attr
 {
 public:
 	exposureTimeAttrib():Attr("exposureTime",
-			Tango::DEV_DOUBLE, Tango::READ_WRITE) {};
-	~exposureTimeAttrib() {};
+			Tango::DEV_DOUBLE, Tango::READ_WRITE) {}
+	~exposureTimeAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_exposureTime(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -213,8 +213,8 @@ class latencyTimeAttrib: public Tango::Attr
 {
 public:
 	latencyTimeAttrib():Attr("latencyTime",
-			Tango::DEV_DOUBLE, Tango::READ_WRITE) {};
-	~latencyTimeAttrib() {};
+			Tango::DEV_DOUBLE, Tango::READ_WRITE) {}
+	~latencyTimeAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_latencyTime(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -228,8 +228,8 @@ class frameRateAttrib: public Tango::Attr
 {
 public:
 	frameRateAttrib():Attr("frameRate",
-			Tango::DEV_DOUBLE, Tango::READ_WRITE) {};
-	~frameRateAttrib() {};
+			Tango::DEV_DOUBLE, Tango::READ_WRITE) {}
+	~frameRateAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_frameRate(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -243,8 +243,8 @@ class roiXAttrib: public Tango::Attr
 {
 public:
 	roiXAttrib():Attr("roiX",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~roiXAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~roiXAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_roiX(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -256,8 +256,8 @@ class roiYAttrib: public Tango::Attr
 {
 public:
 	roiYAttrib():Attr("roiY",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~roiYAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~roiYAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_roiY(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -269,8 +269,8 @@ class roiWidthAttrib: public Tango::Attr
 {
 public:
 	roiWidthAttrib():Attr("roiWidth",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~roiWidthAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~roiWidthAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_roiWidth(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -282,8 +282,8 @@ class roiHeightAttrib: public Tango::Attr
 {
 public:
 	roiHeightAttrib():Attr("roiHeight",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~roiHeightAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~roiHeightAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_roiHeight(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -295,8 +295,8 @@ class binningHAttrib: public Tango::Attr
 {
 public:
 	binningHAttrib():Attr("binningH",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~binningHAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~binningHAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_binningH(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -308,8 +308,8 @@ class binningVAttrib: public Tango::Attr
 {
 public:
 	binningVAttrib():Attr("binningV",
-			Tango::DEV_USHORT, Tango::READ) {};
-	~binningVAttrib() {};
+			Tango::DEV_USHORT, Tango::READ) {}
+	~binningVAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_binningV(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -321,8 +321,8 @@ class nbFramesAttrib: public Tango::Attr
 {
 public:
 	nbFramesAttrib():Attr("nbFrames",
-			Tango::DEV_LONG, Tango::READ_WRITE) {};
-	~nbFramesAttrib() {};
+			Tango::DEV_LONG, Tango::READ_WRITE) {}
+	~nbFramesAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_nbFrames(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -336,8 +336,8 @@ class currentFrameAttrib: public Tango::Attr
 {
 public:
 	currentFrameAttrib():Attr("currentFrame",
-			Tango::DEV_ULONG, Tango::READ) {};
-	~currentFrameAttrib() {};
+			Tango::DEV_ULONG, Tango::READ) {}
+	~currentFrameAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_currentFrame(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -349,8 +349,8 @@ class fileGenerationAttrib: public Tango::Attr
 {
 public:
 	fileGenerationAttrib():Attr("fileGeneration",
-			Tango::DEV_BOOLEAN, Tango::READ_WRITE) {};
-	~fileGenerationAttrib() {};
+			Tango::DEV_BOOLEAN, Tango::READ_WRITE) {}
+	~fileGenerationAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_fileGeneration(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -364,8 +364,8 @@ class fileFormatAttrib: public Tango::Attr
 {
 public:
 	fileFormatAttrib():Attr("fileFormat",
-			Tango::DEV_STRING, Tango::READ_WRITE) {};
-	~fileFormatAttrib() {};
+			Tango::DEV_STRING, Tango::READ_WRITE) {}
+	~fileFormatAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_fileFormat(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -379,8 +379,8 @@ class filePrefixAttrib: public Tango::Attr
 {
 public:
 	filePrefixAttrib():Attr("filePrefix",
-			Tango::DEV_STRING, Tango::READ_WRITE) {};
-	~filePrefixAttrib() {};
+			Tango::DEV_STRING, Tango::READ_WRITE) {}
+	~filePrefixAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_filePrefix(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -394,8 +394,8 @@ class fileTargetPathAttrib: public Tango::Attr
 {
 public:
 	fileTargetPathAttrib():Attr("fileTargetPath",
-			Tango::DEV_STRING, Tango::READ_WRITE) {};
-	~fileTargetPathAttrib() {};
+			Tango::DEV_STRING, Tango::READ_WRITE) {}
+	~fileTargetPathAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_fileTargetPath(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -409,8 +409,8 @@ class fileNbFramesAttrib: public Tango::Attr
 {
 public:
 	fileNbFramesAttrib():Attr("fileNbFrames",
-			Tango::DEV_LONG, Tango::READ_WRITE) {};
-	~fileNbFramesAttrib() {};
+			Tango::DEV_LONG, Tango::READ_WRITE) {}
+	~fileNbFramesAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_fileNbFrames(att);}
 	virtual void write(Tango::DeviceImpl *dev,Tango::WAttribute &att)
@@ -424,8 +424,8 @@ class fileExtensionAttrib: public Tango::Attr
 {
 public:
 	fileExtensionAttrib():Attr("fileExtension",
-			Tango::DEV_STRING, Tango::READ) {};
-	~fileExtensionAttrib() {};
+			Tango::DEV_STRING, Tango::READ) {}
+	~fileExtensionAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_fileExtension(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -436,9 +436,11 @@ public:
 class operationsListAttrib: public Tango::SpectrumAttr
 {
 public:
+	// Constants for operationsList attribute
+	constexpr static long X_DATA_SIZE = 1024;
 	operationsListAttrib():SpectrumAttr("operationsList",
-			Tango::DEV_STRING, Tango::READ, 1024) {};
-	~operationsListAttrib() {};
+			Tango::DEV_STRING, Tango::READ, operationsListAttrib::X_DATA_SIZE) {}
+	~operationsListAttrib() {}
 	virtual void read(Tango::DeviceImpl *dev,Tango::Attribute &att)
 		{(static_cast<LimaDetector *>(dev))->read_operationsList(att);}
 	virtual bool is_allowed(Tango::DeviceImpl *dev,Tango::AttReqType ty)
@@ -453,20 +455,20 @@ public:
 class PrepareClass : public Tango::Command
 {
 public:
-	PrepareClass(const char   *name,
+	PrepareClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	PrepareClass(const char   *name,
+	PrepareClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~PrepareClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~PrepareClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_Prepare_allowed(any);}
@@ -476,20 +478,20 @@ public:
 class SnapClass : public Tango::Command
 {
 public:
-	SnapClass(const char   *name,
+	SnapClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	SnapClass(const char   *name,
+	SnapClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~SnapClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~SnapClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_Snap_allowed(any);}
@@ -499,20 +501,20 @@ public:
 class StartClass : public Tango::Command
 {
 public:
-	StartClass(const char   *name,
+	StartClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	StartClass(const char   *name,
+	StartClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~StartClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~StartClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_Start_allowed(any);}
@@ -522,20 +524,20 @@ public:
 class StopClass : public Tango::Command
 {
 public:
-	StopClass(const char   *name,
+	StopClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	StopClass(const char   *name,
+	StopClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~StopClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~StopClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_Stop_allowed(any);}
@@ -545,20 +547,20 @@ public:
 class SetROIClass : public Tango::Command
 {
 public:
-	SetROIClass(const char   *name,
+	SetROIClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	SetROIClass(const char   *name,
+	SetROIClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~SetROIClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~SetROIClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_SetROI_allowed(any);}
@@ -568,20 +570,20 @@ public:
 class SetBinningClass : public Tango::Command
 {
 public:
-	SetBinningClass(const char   *name,
+	SetBinningClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	SetBinningClass(const char   *name,
+	SetBinningClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~SetBinningClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~SetBinningClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_SetBinning_allowed(any);}
@@ -591,20 +593,20 @@ public:
 class ResetBinningClass : public Tango::Command
 {
 public:
-	ResetBinningClass(const char   *name,
+	ResetBinningClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	ResetBinningClass(const char   *name,
+	ResetBinningClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~ResetBinningClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~ResetBinningClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_ResetBinning_allowed(any);}
@@ -614,20 +616,20 @@ public:
 class ResetROIClass : public Tango::Command
 {
 public:
-	ResetROIClass(const char   *name,
+	ResetROIClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	ResetROIClass(const char   *name,
+	ResetROIClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~ResetROIClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~ResetROIClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_ResetROI_allowed(any);}
@@ -637,20 +639,20 @@ public:
 class GetAttributeAvailableValuesClass : public Tango::Command
 {
 public:
-	GetAttributeAvailableValuesClass(const char   *name,
+	GetAttributeAvailableValuesClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	GetAttributeAvailableValuesClass(const char   *name,
+	GetAttributeAvailableValuesClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~GetAttributeAvailableValuesClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~GetAttributeAvailableValuesClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_GetAttributeAvailableValues_allowed(any);}
@@ -660,20 +662,20 @@ public:
 class GetAvailableCapabilitiesClass : public Tango::Command
 {
 public:
-	GetAvailableCapabilitiesClass(const char   *name,
+	GetAvailableCapabilitiesClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	GetAvailableCapabilitiesClass(const char   *name,
+	GetAvailableCapabilitiesClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~GetAvailableCapabilitiesClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~GetAvailableCapabilitiesClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_GetAvailableCapabilities_allowed(any);}
@@ -683,20 +685,20 @@ public:
 class ResetFileIndexClass : public Tango::Command
 {
 public:
-	ResetFileIndexClass(const char   *name,
+	ResetFileIndexClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	ResetFileIndexClass(const char   *name,
+	ResetFileIndexClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~ResetFileIndexClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~ResetFileIndexClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_ResetFileIndex_allowed(any);}
@@ -706,20 +708,20 @@ public:
 class ReloadROIClass : public Tango::Command
 {
 public:
-	ReloadROIClass(const char   *name,
+	ReloadROIClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	ReloadROIClass(const char   *name,
+	ReloadROIClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~ReloadROIClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~ReloadROIClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_ReloadROI_allowed(any);}
@@ -729,20 +731,20 @@ public:
 class GetDataStreamsClass : public Tango::Command
 {
 public:
-	GetDataStreamsClass(const char   *name,
+	GetDataStreamsClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	GetDataStreamsClass(const char   *name,
+	GetDataStreamsClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~GetDataStreamsClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~GetDataStreamsClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_GetDataStreams_allowed(any);}
@@ -752,20 +754,20 @@ public:
 class InitInterfaceClass : public Tango::Command
 {
 public:
-	InitInterfaceClass(const char   *name,
+	InitInterfaceClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out,
 				   const char        *in_desc,
 				   const char        *out_desc,
 				   Tango::DispLevel  level)
-	:Command(name,in,out,in_desc,out_desc, level)	{};
+	:Command(cmd_name,in,out,in_desc,out_desc, level)	{}
 
-	InitInterfaceClass(const char   *name,
+	InitInterfaceClass(const char   *cmd_name,
 	               Tango::CmdArgType in,
 				   Tango::CmdArgType out)
-	:Command(name,in,out)	{};
-	~InitInterfaceClass() {};
-	
+	:Command(cmd_name,in,out)	{}
+	~InitInterfaceClass() {}
+
 	virtual CORBA::Any *execute (Tango::DeviceImpl *dev, const CORBA::Any &any);
 	virtual bool is_allowed (Tango::DeviceImpl *dev, const CORBA::Any &any)
 	{return (static_cast<LimaDetector *>(dev))->is_InitInterface_allowed(any);}
@@ -782,43 +784,43 @@ class __declspec(dllexport)  LimaDetectorClass : public Tango::DeviceClass
 class LimaDetectorClass : public Tango::DeviceClass
 #endif
 {
-	/*----- PROTECTED REGION ID(LimaDetectorClass::Additionnal DServer data members) ENABLED START -----*/
-	
-	
-	/*----- PROTECTED REGION END -----*/	//	LimaDetectorClass::Additionnal DServer data members
+	/*----- PROTECTED REGION ID(LimaDetectorClass::Additional DServer data members) ENABLED START -----*/
+	/* clang-format on */
+	//	Add your own code
+	/* clang-format off */
+	/*----- PROTECTED REGION END -----*/	//	LimaDetectorClass::Additional DServer data members
 
 	public:
 		//	write class properties data members
 		Tango::DbData	cl_prop;
 		Tango::DbData	cl_def_prop;
 		Tango::DbData	dev_def_prop;
-	
 		//	Method prototypes
 		static LimaDetectorClass *init(const char *);
 		static LimaDetectorClass *instance();
 		~LimaDetectorClass();
-		Tango::DbDatum	get_class_property(string &);
-		Tango::DbDatum	get_default_device_property(string &);
-		Tango::DbDatum	get_default_class_property(string &);
-	
+		Tango::DbDatum	get_class_property(std::string &);
+		Tango::DbDatum	get_default_device_property(std::string &);
+		Tango::DbDatum	get_default_class_property(std::string &);
+
 	protected:
-		LimaDetectorClass(string &);
+		LimaDetectorClass(std::string &);
 		static LimaDetectorClass *_instance;
 		void command_factory();
-		void attribute_factory(vector<Tango::Attr *> &);
+		void attribute_factory(std::vector<Tango::Attr *> &);
 		void pipe_factory();
 		void write_class_property();
 		void set_default_property();
 		void get_class_property();
-		string get_cvstag();
-		string get_cvsroot();
-	
+		std::string get_cvstag();
+		std::string get_cvsroot();
+
 	private:
-		void device_factory(const Tango::DevVarStringArray *);
-		void create_static_attribute_list(vector<Tango::Attr *> &);
-		void erase_dynamic_attributes(const Tango::DevVarStringArray *,vector<Tango::Attr *> &);
-		vector<string>	defaultAttList;
-		Tango::Attr *get_attr_object_by_name(vector<Tango::Attr *> &att_list, string attname);
+		void device_factory(TANGO_UNUSED(const Tango::DevVarStringArray *));
+		void create_static_attribute_list(std::vector<Tango::Attr *> &);
+		void erase_dynamic_attributes(const Tango::DevVarStringArray *,std::vector<Tango::Attr *> &);
+		std::vector<std::string>	defaultAttList;
+		Tango::Attr *get_attr_object_by_name(std::vector<Tango::Attr *> &att_list, std::string attname);
 };
 
 }	//	End of namespace

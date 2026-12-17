@@ -52,30 +52,30 @@ static const char *RcsId = "$Id:  $";
 //  States   |  Description
 //================================================================
 //  INIT     |  Error occured at the initialization of the device.<br>
-//           |  It is mandatory to fix the errors and run the [ Init ] command of the LimaDetector device.<br>
-//           |  The [ Snap ] command IS NOT available.<br>
-//           |  The [ Start ] command IS NOT available.<br>
-//           |  The [ Stop ] command IS NOT available.<br>
-//           |  The [ SetRoi ] command IS NOT available.<br>
-//           |  The [ SetBinning ] command IS NOT available.<br>
+//           |    |  It is mandatory to fix the errors and run the [ Init ] command of the LimaDetector device.<br>
+//           |    |  The [ Snap ] command IS NOT available.<br>
+//           |    |  The [ Start ] command IS NOT available.<br>
+//           |    |  The [ Stop ] command IS NOT available.<br>
+//           |    |  The [ SetRoi ] command IS NOT available.<br>
+//           |    |  The [ SetBinning ] command IS NOT available.<br>
 //  STANDBY  |  The Device is Waiting for a user request.<br>
-//           |  The [ Snap ] command IS available.<br>
-//           |  The [ Start ] command IS available.<br>
-//           |  The [ Stop ] command IS available.<br>
-//           |  The [ SetRoi ] command IS available.<br>
-//           |  The [ SetBinning ] command IS available.<br>
+//           |    |    |  The [ Snap ] command IS available.<br>
+//           |    |    |  The [ Start ] command IS available.<br>
+//           |    |    |  The [ Stop ] command IS available.<br>
+//           |    |    |  The [ SetRoi ] command IS available.<br>
+//           |    |    |  The [ SetBinning ] command IS available.<br>
 //  FAULT    |  Acquisition/Settings of the detector encounter a problem.<BR>
-//           |  The [ Snap ] command IS available.<br>
-//           |  The [ Start ] command IS available.<br>
-//           |  The [ Stop ] command IS available.<br>
-//           |  The [ SetRoi ] command IS available.<br>
-//           |  The [ SetBinning ] command IS available.<br>
+//           |    |    |    |  The [ Snap ] command IS available.<br>
+//           |    |    |    |  The [ Start ] command IS available.<br>
+//           |    |    |    |  The [ Stop ] command IS available.<br>
+//           |    |    |    |  The [ SetRoi ] command IS available.<br>
+//           |    |    |    |  The [ SetBinning ] command IS available.<br>
 //  RUNNING  |  The Acquisition is in Progress.<br>
-//           |  The [ Snap ] command IS NOT available.<br>
-//           |  The [ Start ] command IS NOT available.<br>
-//           |  The [ Stop ] command IS available.<br>
-//           |  The [ SetRoi ] command IS NOT available.<br>
-//           |  The [ SetBinning ] command IS NOT available.<br>
+//           |    |    |    |    |  The [ Snap ] command IS NOT available.<br>
+//           |    |    |    |    |  The [ Start ] command IS NOT available.<br>
+//           |    |    |    |    |  The [ Stop ] command IS available.<br>
+//           |    |    |    |    |  The [ SetRoi ] command IS NOT available.<br>
+//           |    |    |    |    |  The [ SetBinning ] command IS NOT available.<br>
 
 
 namespace LimaDetector_ns
@@ -86,8 +86,8 @@ namespace LimaDetector_ns
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_detectorDescription_allowed()
- *	Description : Execution allowed for detectorDescription attribute
+ *	Method     : LimaDetector::is_detectorDescription_allowed()
+ *	Description: Execution allowed for detectorDescription attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_detectorDescription_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -96,7 +96,7 @@ bool LimaDetector::is_detectorDescription_allowed(TANGO_UNUSED(Tango::AttReqType
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -121,8 +121,8 @@ bool LimaDetector::is_detectorDescription_allowed(TANGO_UNUSED(Tango::AttReqType
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_detectorType_allowed()
- *	Description : Execution allowed for detectorType attribute
+ *	Method     : LimaDetector::is_detectorType_allowed()
+ *	Description: Execution allowed for detectorType attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_detectorType_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -131,7 +131,7 @@ bool LimaDetector::is_detectorType_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -156,8 +156,8 @@ bool LimaDetector::is_detectorType_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_detectorModel_allowed()
- *	Description : Execution allowed for detectorModel attribute
+ *	Method     : LimaDetector::is_detectorModel_allowed()
+ *	Description: Execution allowed for detectorModel attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_detectorModel_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -166,7 +166,7 @@ bool LimaDetector::is_detectorModel_allowed(TANGO_UNUSED(Tango::AttReqType type)
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -191,8 +191,8 @@ bool LimaDetector::is_detectorModel_allowed(TANGO_UNUSED(Tango::AttReqType type)
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_detectorWidthMax_allowed()
- *	Description : Execution allowed for detectorWidthMax attribute
+ *	Method     : LimaDetector::is_detectorWidthMax_allowed()
+ *	Description: Execution allowed for detectorWidthMax attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_detectorWidthMax_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -201,7 +201,7 @@ bool LimaDetector::is_detectorWidthMax_allowed(TANGO_UNUSED(Tango::AttReqType ty
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -226,8 +226,8 @@ bool LimaDetector::is_detectorWidthMax_allowed(TANGO_UNUSED(Tango::AttReqType ty
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_detectorHeightMax_allowed()
- *	Description : Execution allowed for detectorHeightMax attribute
+ *	Method     : LimaDetector::is_detectorHeightMax_allowed()
+ *	Description: Execution allowed for detectorHeightMax attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_detectorHeightMax_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -236,7 +236,7 @@ bool LimaDetector::is_detectorHeightMax_allowed(TANGO_UNUSED(Tango::AttReqType t
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -261,8 +261,8 @@ bool LimaDetector::is_detectorHeightMax_allowed(TANGO_UNUSED(Tango::AttReqType t
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_detectorPixelDepth_allowed()
- *	Description : Execution allowed for detectorPixelDepth attribute
+ *	Method     : LimaDetector::is_detectorPixelDepth_allowed()
+ *	Description: Execution allowed for detectorPixelDepth attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_detectorPixelDepth_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -271,7 +271,7 @@ bool LimaDetector::is_detectorPixelDepth_allowed(TANGO_UNUSED(Tango::AttReqType 
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -296,8 +296,8 @@ bool LimaDetector::is_detectorPixelDepth_allowed(TANGO_UNUSED(Tango::AttReqType 
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_binnedWidthMax_allowed()
- *	Description : Execution allowed for binnedWidthMax attribute
+ *	Method     : LimaDetector::is_binnedWidthMax_allowed()
+ *	Description: Execution allowed for binnedWidthMax attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_binnedWidthMax_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -306,7 +306,7 @@ bool LimaDetector::is_binnedWidthMax_allowed(TANGO_UNUSED(Tango::AttReqType type
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -331,8 +331,8 @@ bool LimaDetector::is_binnedWidthMax_allowed(TANGO_UNUSED(Tango::AttReqType type
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_binnedHeightMax_allowed()
- *	Description : Execution allowed for binnedHeightMax attribute
+ *	Method     : LimaDetector::is_binnedHeightMax_allowed()
+ *	Description: Execution allowed for binnedHeightMax attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_binnedHeightMax_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -341,7 +341,7 @@ bool LimaDetector::is_binnedHeightMax_allowed(TANGO_UNUSED(Tango::AttReqType typ
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -366,8 +366,8 @@ bool LimaDetector::is_binnedHeightMax_allowed(TANGO_UNUSED(Tango::AttReqType typ
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_triggerMode_allowed()
- *	Description : Execution allowed for triggerMode attribute
+ *	Method     : LimaDetector::is_triggerMode_allowed()
+ *	Description: Execution allowed for triggerMode attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_triggerMode_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -392,7 +392,7 @@ bool LimaDetector::is_triggerMode_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -417,8 +417,8 @@ bool LimaDetector::is_triggerMode_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_acquisitionMode_allowed()
- *	Description : Execution allowed for acquisitionMode attribute
+ *	Method     : LimaDetector::is_acquisitionMode_allowed()
+ *	Description: Execution allowed for acquisitionMode attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_acquisitionMode_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -443,7 +443,7 @@ bool LimaDetector::is_acquisitionMode_allowed(TANGO_UNUSED(Tango::AttReqType typ
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -468,8 +468,8 @@ bool LimaDetector::is_acquisitionMode_allowed(TANGO_UNUSED(Tango::AttReqType typ
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_exposureTime_allowed()
- *	Description : Execution allowed for exposureTime attribute
+ *	Method     : LimaDetector::is_exposureTime_allowed()
+ *	Description: Execution allowed for exposureTime attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_exposureTime_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -493,7 +493,7 @@ bool LimaDetector::is_exposureTime_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT)
 		{
@@ -512,8 +512,8 @@ bool LimaDetector::is_exposureTime_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_latencyTime_allowed()
- *	Description : Execution allowed for latencyTime attribute
+ *	Method     : LimaDetector::is_latencyTime_allowed()
+ *	Description: Execution allowed for latencyTime attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_latencyTime_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -537,7 +537,7 @@ bool LimaDetector::is_latencyTime_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT)
 		{
@@ -556,8 +556,8 @@ bool LimaDetector::is_latencyTime_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_frameRate_allowed()
- *	Description : Execution allowed for frameRate attribute
+ *	Method     : LimaDetector::is_frameRate_allowed()
+ *	Description: Execution allowed for frameRate attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_frameRate_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -581,7 +581,7 @@ bool LimaDetector::is_frameRate_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT)
 		{
@@ -600,8 +600,8 @@ bool LimaDetector::is_frameRate_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_roiX_allowed()
- *	Description : Execution allowed for roiX attribute
+ *	Method     : LimaDetector::is_roiX_allowed()
+ *	Description: Execution allowed for roiX attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_roiX_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -610,7 +610,7 @@ bool LimaDetector::is_roiX_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -635,8 +635,8 @@ bool LimaDetector::is_roiX_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_roiY_allowed()
- *	Description : Execution allowed for roiY attribute
+ *	Method     : LimaDetector::is_roiY_allowed()
+ *	Description: Execution allowed for roiY attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_roiY_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -645,7 +645,7 @@ bool LimaDetector::is_roiY_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -670,8 +670,8 @@ bool LimaDetector::is_roiY_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_roiWidth_allowed()
- *	Description : Execution allowed for roiWidth attribute
+ *	Method     : LimaDetector::is_roiWidth_allowed()
+ *	Description: Execution allowed for roiWidth attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_roiWidth_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -680,7 +680,7 @@ bool LimaDetector::is_roiWidth_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -705,8 +705,8 @@ bool LimaDetector::is_roiWidth_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_roiHeight_allowed()
- *	Description : Execution allowed for roiHeight attribute
+ *	Method     : LimaDetector::is_roiHeight_allowed()
+ *	Description: Execution allowed for roiHeight attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_roiHeight_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -715,7 +715,7 @@ bool LimaDetector::is_roiHeight_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -740,8 +740,8 @@ bool LimaDetector::is_roiHeight_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_binningH_allowed()
- *	Description : Execution allowed for binningH attribute
+ *	Method     : LimaDetector::is_binningH_allowed()
+ *	Description: Execution allowed for binningH attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_binningH_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -750,7 +750,7 @@ bool LimaDetector::is_binningH_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -775,8 +775,8 @@ bool LimaDetector::is_binningH_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_binningV_allowed()
- *	Description : Execution allowed for binningV attribute
+ *	Method     : LimaDetector::is_binningV_allowed()
+ *	Description: Execution allowed for binningV attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_binningV_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -785,7 +785,7 @@ bool LimaDetector::is_binningV_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -810,8 +810,8 @@ bool LimaDetector::is_binningV_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_nbFrames_allowed()
- *	Description : Execution allowed for nbFrames attribute
+ *	Method     : LimaDetector::is_nbFrames_allowed()
+ *	Description: Execution allowed for nbFrames attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_nbFrames_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -836,7 +836,7 @@ bool LimaDetector::is_nbFrames_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -861,8 +861,8 @@ bool LimaDetector::is_nbFrames_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_currentFrame_allowed()
- *	Description : Execution allowed for currentFrame attribute
+ *	Method     : LimaDetector::is_currentFrame_allowed()
+ *	Description: Execution allowed for currentFrame attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_currentFrame_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -871,7 +871,7 @@ bool LimaDetector::is_currentFrame_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -896,8 +896,8 @@ bool LimaDetector::is_currentFrame_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_fileGeneration_allowed()
- *	Description : Execution allowed for fileGeneration attribute
+ *	Method     : LimaDetector::is_fileGeneration_allowed()
+ *	Description: Execution allowed for fileGeneration attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_fileGeneration_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -922,7 +922,7 @@ bool LimaDetector::is_fileGeneration_allowed(TANGO_UNUSED(Tango::AttReqType type
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -947,8 +947,8 @@ bool LimaDetector::is_fileGeneration_allowed(TANGO_UNUSED(Tango::AttReqType type
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_fileFormat_allowed()
- *	Description : Execution allowed for fileFormat attribute
+ *	Method     : LimaDetector::is_fileFormat_allowed()
+ *	Description: Execution allowed for fileFormat attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_fileFormat_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -972,7 +972,7 @@ bool LimaDetector::is_fileFormat_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
 		{
@@ -996,8 +996,8 @@ bool LimaDetector::is_fileFormat_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_filePrefix_allowed()
- *	Description : Execution allowed for filePrefix attribute
+ *	Method     : LimaDetector::is_filePrefix_allowed()
+ *	Description: Execution allowed for filePrefix attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_filePrefix_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -1022,7 +1022,7 @@ bool LimaDetector::is_filePrefix_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -1047,8 +1047,8 @@ bool LimaDetector::is_filePrefix_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_fileTargetPath_allowed()
- *	Description : Execution allowed for fileTargetPath attribute
+ *	Method     : LimaDetector::is_fileTargetPath_allowed()
+ *	Description: Execution allowed for fileTargetPath attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_fileTargetPath_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -1073,7 +1073,7 @@ bool LimaDetector::is_fileTargetPath_allowed(TANGO_UNUSED(Tango::AttReqType type
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -1098,8 +1098,8 @@ bool LimaDetector::is_fileTargetPath_allowed(TANGO_UNUSED(Tango::AttReqType type
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_fileNbFrames_allowed()
- *	Description : Execution allowed for fileNbFrames attribute
+ *	Method     : LimaDetector::is_fileNbFrames_allowed()
+ *	Description: Execution allowed for fileNbFrames attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_fileNbFrames_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -1124,7 +1124,7 @@ bool LimaDetector::is_fileNbFrames_allowed(TANGO_UNUSED(Tango::AttReqType type))
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -1149,8 +1149,8 @@ bool LimaDetector::is_fileNbFrames_allowed(TANGO_UNUSED(Tango::AttReqType type))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_fileExtension_allowed()
- *	Description : Execution allowed for fileExtension attribute
+ *	Method     : LimaDetector::is_fileExtension_allowed()
+ *	Description: Execution allowed for fileExtension attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_fileExtension_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -1159,7 +1159,7 @@ bool LimaDetector::is_fileExtension_allowed(TANGO_UNUSED(Tango::AttReqType type)
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT)
 		{
@@ -1178,8 +1178,8 @@ bool LimaDetector::is_fileExtension_allowed(TANGO_UNUSED(Tango::AttReqType type)
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_operationsList_allowed()
- *	Description : Execution allowed for operationsList attribute
+ *	Method     : LimaDetector::is_operationsList_allowed()
+ *	Description: Execution allowed for operationsList attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_operationsList_allowed(TANGO_UNUSED(Tango::AttReqType type))
@@ -1188,7 +1188,7 @@ bool LimaDetector::is_operationsList_allowed(TANGO_UNUSED(Tango::AttReqType type
 	//	Check access type.
 	if ( type==Tango::READ_REQ )
 	{
-		//	Compare device state with not allowed states for READ 
+		//	Compare device state with not allowed states for READ
 		if (get_state()==Tango::INIT ||
 			get_state()==Tango::FAULT ||
 			get_state()==Tango::RUNNING)
@@ -1218,8 +1218,8 @@ bool LimaDetector::is_operationsList_allowed(TANGO_UNUSED(Tango::AttReqType type
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_Prepare_allowed()
- *	Description : Execution allowed for Prepare attribute
+ *	Method     : LimaDetector::is_Prepare_allowed()
+ *	Description: Execution allowed for Prepare attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_Prepare_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1241,8 +1241,8 @@ bool LimaDetector::is_Prepare_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_Snap_allowed()
- *	Description : Execution allowed for Snap attribute
+ *	Method     : LimaDetector::is_Snap_allowed()
+ *	Description: Execution allowed for Snap attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_Snap_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1264,8 +1264,8 @@ bool LimaDetector::is_Snap_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_Start_allowed()
- *	Description : Execution allowed for Start attribute
+ *	Method     : LimaDetector::is_Start_allowed()
+ *	Description: Execution allowed for Start attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_Start_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1287,8 +1287,8 @@ bool LimaDetector::is_Start_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_Stop_allowed()
- *	Description : Execution allowed for Stop attribute
+ *	Method     : LimaDetector::is_Stop_allowed()
+ *	Description: Execution allowed for Stop attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_Stop_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1310,8 +1310,8 @@ bool LimaDetector::is_Stop_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_SetROI_allowed()
- *	Description : Execution allowed for SetROI attribute
+ *	Method     : LimaDetector::is_SetROI_allowed()
+ *	Description: Execution allowed for SetROI attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_SetROI_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1334,8 +1334,8 @@ bool LimaDetector::is_SetROI_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_SetBinning_allowed()
- *	Description : Execution allowed for SetBinning attribute
+ *	Method     : LimaDetector::is_SetBinning_allowed()
+ *	Description: Execution allowed for SetBinning attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_SetBinning_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1358,8 +1358,8 @@ bool LimaDetector::is_SetBinning_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_ResetBinning_allowed()
- *	Description : Execution allowed for ResetBinning attribute
+ *	Method     : LimaDetector::is_ResetBinning_allowed()
+ *	Description: Execution allowed for ResetBinning attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_ResetBinning_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1382,8 +1382,8 @@ bool LimaDetector::is_ResetBinning_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_ResetROI_allowed()
- *	Description : Execution allowed for ResetROI attribute
+ *	Method     : LimaDetector::is_ResetROI_allowed()
+ *	Description: Execution allowed for ResetROI attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_ResetROI_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1406,8 +1406,8 @@ bool LimaDetector::is_ResetROI_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_GetAttributeAvailableValues_allowed()
- *	Description : Execution allowed for GetAttributeAvailableValues attribute
+ *	Method     : LimaDetector::is_GetAttributeAvailableValues_allowed()
+ *	Description: Execution allowed for GetAttributeAvailableValues attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_GetAttributeAvailableValues_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1430,8 +1430,8 @@ bool LimaDetector::is_GetAttributeAvailableValues_allowed(TANGO_UNUSED(const COR
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_GetAvailableCapabilities_allowed()
- *	Description : Execution allowed for GetAvailableCapabilities attribute
+ *	Method     : LimaDetector::is_GetAvailableCapabilities_allowed()
+ *	Description: Execution allowed for GetAvailableCapabilities attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_GetAvailableCapabilities_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1451,8 +1451,8 @@ bool LimaDetector::is_GetAvailableCapabilities_allowed(TANGO_UNUSED(const CORBA:
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_ResetFileIndex_allowed()
- *	Description : Execution allowed for ResetFileIndex attribute
+ *	Method     : LimaDetector::is_ResetFileIndex_allowed()
+ *	Description: Execution allowed for ResetFileIndex attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_ResetFileIndex_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1472,8 +1472,8 @@ bool LimaDetector::is_ResetFileIndex_allowed(TANGO_UNUSED(const CORBA::Any &any)
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_ReloadROI_allowed()
- *	Description : Execution allowed for ReloadROI attribute
+ *	Method     : LimaDetector::is_ReloadROI_allowed()
+ *	Description: Execution allowed for ReloadROI attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_ReloadROI_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1496,8 +1496,8 @@ bool LimaDetector::is_ReloadROI_allowed(TANGO_UNUSED(const CORBA::Any &any))
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_GetDataStreams_allowed()
- *	Description : Execution allowed for GetDataStreams attribute
+ *	Method     : LimaDetector::is_GetDataStreams_allowed()
+ *	Description: Execution allowed for GetDataStreams attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_GetDataStreams_allowed(TANGO_UNUSED(const CORBA::Any &any))
@@ -1520,8 +1520,8 @@ bool LimaDetector::is_GetDataStreams_allowed(TANGO_UNUSED(const CORBA::Any &any)
 
 //--------------------------------------------------------
 /**
- *	Method      : LimaDetector::is_InitInterface_allowed()
- *	Description : Execution allowed for InitInterface attribute
+ *	Method     : LimaDetector::is_InitInterface_allowed()
+ *	Description: Execution allowed for InitInterface attribute
  */
 //--------------------------------------------------------
 bool LimaDetector::is_InitInterface_allowed(TANGO_UNUSED(const CORBA::Any &any))

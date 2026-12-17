@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="ASCII"?>
-<pogoDsl:PogoSystem xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pogoDsl="http://www.esrf.fr/tango/pogo/PogoDsl">
-  <classes name="LimaDetector" pogoRevision="9.6">
-    <description description="Generic device intented to manage Detector via Lima Framework" title="Lima Device Generic" sourcePath="/home/informatique/ica/iperty/dev/Lima3/Lima/applications/tango/cpp/src" language="Cpp" filestogenerate="XMI   file,Code files,Protected Regions" hasMandatoryProperty="false" hasConcreteProperty="true" hasAbstractCommand="false" hasAbstractAttribute="false">
+<pogoDsl:PogoSystem xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pogoDsl="http://tango.org/pogo/PogoDsl">
+  <classes name="LimaDetector" pogoRevision="9.9">
+    <description description="Generic device intented to manage Detector via Lima Framework" title="Lima Device Generic" sourcePath="/home/huss/Lima/Lima-tango-cpp/src" language="Cpp" filestogenerate="XMI   file,Code files" hasMandatoryProperty="false" hasConcreteProperty="true" hasAbstractCommand="false" hasAbstractAttribute="false">
       <inheritances classname="Device_4Impl" sourcePath=""/>
       <identification contact="at synchrotron-soleil.fr - arafat.noureddine" author="arafat.noureddine" emailDomain="synchrotron-soleil.fr" classFamily="Acquisition" siteSpecific="" platform="All Platforms" bus="Not Applicable" manufacturer="SOLEIL" reference=""/>
     </description>
@@ -694,6 +694,6 @@
     <states name="RUNNING" description="The Acquisition is in Progress.&lt;br>&#xA;The [ Snap ] command IS NOT available.&lt;br>&#xA;The [ Start ] command IS NOT available.&lt;br>&#xA;The [ Stop ] command IS available.&lt;br>&#xA;The [ SetRoi ] command IS NOT available.&lt;br>&#xA;The [ SetBinning ] command IS NOT available.&lt;br>">
       <status abstract="false" inherited="false" concrete="true" concreteHere="true"/>
     </states>
-    <preferences docHome="../doc/doc_html" makefileHome="$(TANGO_HOME)"/>
+    <preferences docHome="./doc_html" makefileHome="$(TANGO_HOME)"/>
   </classes>
 </pogoDsl:PogoSystem>
